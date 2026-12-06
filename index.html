@@ -1,680 +1,753 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f8f7">
-<title>欠款簿｜個人欠款管理</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--bg:#f5f7f6;--card:#fff;--ink:#18231f;--muted:#75817b;--line:#e7ece9;--green:#167653;--green2:#e8f4ee;--orange:#a75a12;--orange2:#fff3e5;--red:#b54747;--shadow:0 8px 28px #20352a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.user{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#52615a;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}.user:hover{border-color:#cbd9d1}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:12px 0 20px}.hero h2{font-size:25px;margin:0 0 4px}.hero p{color:var(--muted);margin:0}.btn{padding:10px 15px;border-radius:11px;background:var(--green);color:#fff;font-weight:650}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.soft{background:var(--green2);color:var(--green)}.btn.danger{background:#fff1f1;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px}.card{padding:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.cardhead h3{margin:0;font-size:16px}.muted{color:var(--muted)}.tabs{display:flex;gap:6px;background:#f1f4f2;border-radius:10px;padding:4px;flex-wrap:wrap}.tab{padding:7px 10px;border-radius:8px;background:transparent;color:#65716b;font-size:12px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000c}.tab.trash-tab.active{color:var(--red)}.debt{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.debt:first-child{border-top:0}.person{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:39px;height:39px;border-radius:13px;background:#edf3ef;color:var(--green);display:grid;place-items:center;font-weight:750;flex:none}.avatar.trashed{background:#f5ecec;color:var(--red)}.person b{display:block}.person small{color:var(--muted);font-size:12px}.money{text-align:right;white-space:nowrap}.money b{display:block;font-size:16px}.money small{font-size:11px;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;background:#f0f2f1;color:#65716b}.pill.pending{background:var(--orange2);color:var(--orange)}.pill.ok{background:var(--green2);color:var(--green)}.pill.danger{background:#fff1f1;color:var(--red)}.activity{padding:12px 0;border-top:1px solid var(--line);font-size:13px}.activity:first-child{border-top:0}.activity b{display:block}.activity small{color:var(--muted)}.empty{text-align:center;padding:36px 10px;color:var(--muted)}.empty .symbol{font-size:28px;margin-bottom:8px}.actions{display:flex;gap:7px;justify-content:flex-end;margin-top:9px}.mini{font-size:11px;padding:6px 9px;border-radius:8px;background:var(--green2);color:var(--green)}.mini.neutral{background:#f2f4f3;color:#58645e}.mini.danger{background:#fff1f1;color:var(--red)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:650;color:#53615a}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7eb49b;box-shadow:0 0 0 3px #16765312}.field textarea{min-height:70px;resize:vertical}.modal{position:fixed;inset:0;background:#10201970;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{background:#fff;width:min(490px,100%);max-height:90vh;overflow:auto;border-radius:19px;padding:21px;box-shadow:0 20px 70px #0003}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h3{margin:0}.close{background:#f1f3f2;border-radius:9px;width:32px;height:32px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{font-size:12px;color:var(--muted);background:#f6f8f7;padding:10px;border-radius:10px;margin:12px 0}.trash-banner{font-size:12px;color:#8a4343;background:#fff6f6;border:1px solid #f2dada;padding:10px 12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.footer{font-size:11px;color:#87928c;text-align:center;margin:22px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20352b;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;font-size:13px}
-.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);width:min(420px,100%);padding:28px}
-.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:18px 0}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
-.oauth-grid{display:grid;gap:9px}
-.oauth-btn{width:100%;padding:10px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
-.oauth-btn:hover{background:#f8faf9}
-.oauth-btn.line{background:#06c75512;border-color:#06c75540;color:#059640}
-.auth-switch{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
-.auth-switch a{color:var(--green);font-weight:650;text-decoration:none;cursor:pointer}
-.hidden{display:none!important}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.shell{padding:17px}.hero{align-items:start;flex-direction:column}.hero .btn{width:100%}.top{margin-bottom:20px}}@media(max-width:420px){.stat strong{font-size:21px}.card{padding:14px}.debt{align-items:flex-start}.actions{flex-wrap:wrap}.formrow{grid-template-columns:1fr}}
-</style></head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>欠款簿｜個人欠款管理</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --danger: #dc2626;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    h1, h2, h3 { margin: 0 0 12px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .stat-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-num { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    input, select, button, textarea {
+      font: inherit;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    input, select, textarea { width: 100%; background: #fff; }
+    button {
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary { background: #e5e7eb; color: #111827; }
+    button.secondary:hover { background: #d1d5db; }
+    button.danger { background: var(--danger); }
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 600;
+    }
+    .badge.pending { background: #fef3c7; color: #92400e; }
+    .code-box {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      background: #f3f4f6;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 8px;
+    }
+    .hidden { display: none; }
+    .msg { margin-top: 10px; font-size: 14px; }
+  </style>
+</head>
 <body>
+  <div class="container">
+    <!-- 借款人專屬分享頁（網址帶 ?share=... 時顯示） -->
+    <div id="share-view" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <h1 id="share-title">欠款明細查詢</h1>
+            <div class="muted" id="share-line-status">載入中...</div>
+          </div>
+          <span class="badge" id="share-badge">專屬連結</span>
+        </div>
 
-<div id="authScreen" class="auth-wrap">
-  <div class="auth-card">
-    <div class="auth-brand">
-      <div class="logo">欠</div>
-      <div><h1 style="font-size:20px;margin:0">欠款簿</h1><p style="margin:2px 0 0;color:var(--muted);font-size:12px">雲端同步 · 個人欠款與還款管理</p></div>
-    </div>
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="stat-box">
+            <div class="muted">總借款金額</div>
+            <div class="stat-num" id="stat-total">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="muted">已確認還款</div>
+            <div class="stat-num" id="stat-paid">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="muted">目前尚欠餘額</div>
+            <div class="stat-num" id="stat-remain" style="color: var(--danger);">$0</div>
+          </div>
+        </div>
+      </div>
 
-    <div id="configWarning" class="notice hidden" style="background:#fff3e5;color:#a75a12">
-      尚未設定 Supabase 連線金鑰，請先於程式碼下方填入 <b>SUPABASE_URL</b> 與 <b>SUPABASE_ANON_KEY</b>。
-    </div>
+      <div class="card">
+        <h2>回報還款</h2>
+        <div class="grid-2">
+          <div>
+            <label class="muted">還款金額</label>
+            <input type="number" id="report-amount" min="1" placeholder="例如：500" />
+          </div>
+          <div>
+            <label class="muted">備註（選填）</label>
+            <input type="text" id="report-note" placeholder="例如：轉帳末五碼或日期" />
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button id="btn-report-payment">送出還款回報並通知債權人</button>
+        </div>
+        <div id="report-msg" class="msg"></div>
+      </div>
 
-    <form id="authForm">
-      <div class="field"><label>電子信箱 Email</label><input id="authEmail" type="email" required placeholder="name@example.com"></div>
-      <div class="field"><label>密碼</label><input id="authPassword" type="password" minlength="6" required placeholder="至少 6 碼"></div>
-      <button type="submit" class="btn" style="width:100%;margin-top:4px" id="authSubmitBtn">登入帳號</button>
-    </form>
+      <div class="card">
+        <h2>綁定 LINE 通知</h2>
+        <p class="muted">
+          1. 點擊下方按鈕產生 6 位數綁定碼<br />
+          2. 加入官方帳號好友，將這組 6 位數傳送給官方帳號即可完成綁定
+        </p>
+        <button id="btn-share-bind-code" class="secondary">產生 6 位數 LINE 綁定碼</button>
+        <div id="share-bind-result" class="msg"></div>
+      </div>
 
-    <div class="auth-switch">
-      <span id="authSwitchText">還沒有帳號？</span>
-      <a id="authSwitchLink" onclick="toggleAuthMode()">立即免費註冊</a>
-    </div>
+      <div class="card">
+        <h2>借款明細</h2>
+        <div id="share-debts-list" class="muted">載入中...</div>
+      </div>
 
-    <div class="divider">或使用以下方式繼續</div>
-
-    <div class="oauth-grid">
-      <button type="button" class="oauth-btn" onclick="signInWithOAuth('google')">
-        <span>G</span> 使用 Google 帳號繼續
-      </button>
-      <button type="button" class="oauth-btn" onclick="signInWithOAuth('apple')">
-        <span></span> 使用 Apple 帳號繼續（預留）
-      </button>
-      <button type="button" class="oauth-btn line" onclick="toast('LINE 登入將於後續版本開放，請先使用 Email 或 Google 登入')">
-        <span>LINE</span> LINE 帳號登入（預留／即將開放）
-      </button>
-    </div>
-  </div>
-</div>
-
-<div id="appScreen" class="shell hidden">
-<header class="top">
-  <div class="brand"><div class="logo">欠</div><div><h1>欠款簿</h1><p>把每一筆往來，都記得清清楚楚</p></div></div>
-  <button type="button" class="user" onclick="openAccountModal()" title="帳號與 LINE 通知設定">
-    <span id="userDisplay">載入中...</span> · ⚙ 設定
-  </button>
-</header>
-
-<section class="hero"><div><h2>財務總覽</h2><p>掌握借款、還款與待確認回報</p></div><button class="btn" onclick="openModal('debtModal')">＋ 新增借款</button></section>
-<section class="stats"><div class="stat"><label>目前未收回</label><strong id="totalOwed">NT$ 0</strong><small>所有未結清借款</small></div><div class="stat"><label>累計已收款</label><strong id="totalPaid">NT$ 0</strong><small>已確認的還款</small></div><div class="stat"><label>待確認還款</label><strong id="totalPending">NT$ 0</strong><small>對方已回報、尚未確認</small></div><div class="stat"><label>欠款人數</label><strong id="peopleCount">0 人</strong><small>目前有未結清紀錄</small></div></section>
-<div class="layout">
-  <section class="card">
-    <div class="cardhead">
-      <h3>欠款紀錄</h3>
-      <div class="tabs">
-        <button class="tab active" data-filter="all">全部</button>
-        <button class="tab" data-filter="open">未結清</button>
-        <button class="tab" data-filter="pending">待確認</button>
-        <button class="tab trash-tab" data-filter="trash" id="trashTabBtn">垃圾桶 (0)</button>
+      <div class="card">
+        <h2>還款紀錄</h2>
+        <div id="share-payments-list" class="muted">載入中...</div>
       </div>
     </div>
-    <div id="trashBanner"></div>
-    <div id="debtList"><div class="empty">正在從雲端載入資料...</div></div>
-  </section>
-  <aside style="display:grid;gap:16px;align-content:start">
-    <section class="card"><div class="cardhead"><h3>待處理回報</h3><span class="pill pending" id="pendingCount">0 筆</span></div><div id="pendingList"><div class="empty"><div class="symbol">✓</div>目前沒有待確認項目</div></div></section>
-    <section class="card"><div class="cardhead"><h3>LINE 通知狀態</h3><span class="pill" id="lineBadge">未綁定</span></div><p style="font-size:12px;color:var(--muted);margin:0 0 10px">綁定 LINE User ID 後，有新回報或收款異動時可透過 Edge Function 推播通知到你的 LINE。</p><button class="btn soft" style="width:100%" onclick="openAccountModal()">設定 LINE 通知</button></section>
-    <section class="card"><div class="cardhead"><h3>最近活動</h3></div><div id="activity"><div class="empty">尚無活動紀錄</div></div></section>
-  </aside>
-</div>
-<div class="footer">欠款簿 · 雲端正式版架構　｜　資料已透過 Supabase 安全加密同步</div>
-</div>
 
-<div class="modal" id="debtModal"><div class="dialog"><div class="dialoghead"><h3>新增借款</h3><button class="close" onclick="closeModal('debtModal')">✕</button></div><form id="debtForm"><div class="field"><label>欠款人姓名</label><input name="person" required placeholder="例如：王小明"></div><div class="formrow"><div class="field"><label>借款金額（NT$）</label><input name="amount" type="number" min="1" step="1" required placeholder="3000"></div><div class="field"><label>借款日期</label><input name="date" type="date" required></div></div><div class="field"><label>用途／原因（選填）</label><input name="reason" placeholder="例如：代墊餐費"></div><div class="field"><label>備註（選填）</label><textarea name="note" placeholder="補充說明"></textarea></div><button class="btn" style="width:100%">儲存借款</button></form></div></div>
-
-<div class="modal" id="editDebtModal"><div class="dialog"><div class="dialoghead"><h3>編輯借款紀錄</h3><button class="close" type="button" onclick="closeModal('editDebtModal')">✕</button></div><form id="editDebtForm"><input type="hidden" name="debtId"><div class="field"><label>欠款人姓名</label><input name="person" required></div><div class="formrow"><div class="field"><label>借款金額（NT$）</label><input name="amount" type="number" min="1" step="1" required></div><div class="field"><label>借款日期</label><input name="date" type="date" required></div></div><div class="field"><label>用途／原因（選填）</label><input name="reason"></div><div class="field"><label>備註（選填）</label><textarea name="note"></textarea></div><div class="notice" id="editDebtNotice">修改資料不會更動既有還款紀錄。</div><button class="btn" style="width:100%">儲存修改</button></form></div></div>
-
-<div class="modal" id="deleteDebtModal"><div class="dialog"><div class="dialoghead"><h3>移至垃圾桶</h3><button class="close" type="button" onclick="closeModal('deleteDebtModal')">✕</button></div><p id="deleteDebtMessage" style="margin:16px 0;color:#53615a"></p><div class="notice">刪除的紀錄會先保留在「垃圾桶」中 <b>7 天</b>，期間內可隨時還原；超過 7 天將自動永久清除。</div><div class="formrow"><button class="btn secondary" type="button" onclick="closeModal('deleteDebtModal')">取消</button><button class="btn danger" type="button" onclick="confirmDeleteDebt()">移至垃圾桶</button></div></div></div>
-
-<div class="modal" id="permDeleteModal"><div class="dialog"><div class="dialoghead"><h3>永久刪除紀錄</h3><button class="close" type="button" onclick="closeModal('permDeleteModal')">✕</button></div><p id="permDeleteMessage" style="margin:16px 0;color:#53615a"></p><div class="notice" style="background:#fff1f1;color:#8a4343">此操作會立即且永久移除該筆借款與所有還款明細，無法再透過垃圾桶救回。</div><div class="formrow"><button class="btn secondary" type="button" onclick="closeModal('permDeleteModal')">取消</button><button class="btn danger" type="button" onclick="confirmPermDelete()">確認永久刪除</button></div></div></div>
-
-<div class="modal" id="resultModal"><div class="dialog"><div class="dialoghead"><h3 id="resultTitle">操作完成</h3><button class="close" type="button" onclick="closeModal('resultModal')">✕</button></div><p id="resultMessage" style="margin:16px 0;color:#18231f;line-height:1.6"></p><div class="notice" id="resultNote" style="display:none"></div><button class="btn" type="button" style="width:100%" onclick="closeModal('resultModal')">我知道了</button></div></div>
-
-<div class="modal" id="detailsModal"><div class="dialog"><div class="dialoghead"><h3 id="detailsTitle">借款明細</h3><button class="close" type="button" onclick="closeModal('detailsModal')">✕</button></div><div id="detailsBody" style="margin:14px 0"></div><button class="btn secondary" type="button" style="width:100%" onclick="closeModal('detailsModal')">關閉</button></div></div>
-
-<div class="modal" id="accountModal"><div class="dialog"><div class="dialoghead"><h3>帳號與 LINE 通知設定</h3><button class="close" type="button" onclick="closeModal('accountModal')">✕</button></div>
-<form id="profileForm">
-  <div class="field"><label>顯示名稱</label><input name="display_name" placeholder="你的名字"></div>
-  <div class="field"><label>LINE User ID（用於接收推播通知）</label><input name="line_user_id" placeholder="例如：U1234567890abcdef..."></div>
-  <div class="field" style="grid-template-columns:auto 1fr;align-items:center;gap:10px">
-    <input type="checkbox" name="notify_line" id="notifyLineCheck" style="width:auto">
-    <label for="notifyLineCheck" style="margin:0;cursor:pointer">啟用 LINE 推播通知（回報還款／收款確認時發送）</label>
-  </div>
-  <div class="notice">LINE User ID 需在加入你的 LINE 官方帳號後，透過 Webhook 取得並綁定。</div>
-  <button class="btn" style="width:100%">儲存設定</button>
-</form>
-<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-<button class="btn danger" type="button" style="width:100%" onclick="signOut()">登出目前帳號</button>
-</div></div>
-
-<div class="modal" id="repayModal"><div class="dialog"><div class="dialoghead"><h3>回報已還款</h3><button class="close" onclick="closeModal('repayModal')">✕</button></div><form id="repayForm"><input type="hidden" name="debtId"><div id="repayBalance" class="notice"></div><div class="formrow"><div class="field"><label>還款金額（NT$）</label><input name="amount" type="number" min="1" step="1" required placeholder="1000"></div><div class="field"><label>還款日期</label><input name="date" type="date" required></div></div><div class="field"><label>還款方式</label><select name="method"><option>現金</option><option selected>銀行轉帳</option><option>LINE Pay</option><option>街口支付</option><option>悠遊付</option><option>其他</option></select></div><div class="field"><label>備註（選填）</label><textarea name="note" placeholder="例如：轉帳末五碼"></textarea></div><div class="notice">送出後會列為「待確認」，不會直接扣除欠款；由擁有者確認收到款項後才更新餘額。</div><button class="btn" style="width:100%">送出還款回報</button></form></div></div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const SUPABASE_URL = 'https://tuwchfprjueiqazrpfpv.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_QN9DHPLCfLwOleSpuVzBeQ_fBSXNCNt';
-
-const isConfigured =
-  Boolean(SUPABASE_URL) &&
-  Boolean(SUPABASE_ANON_KEY) &&
-  !SUPABASE_URL.includes('YOUR_PROJECT_ID') &&
-  !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
-
-if (!isConfigured) document.getElementById('configWarning').classList.remove('hidden');
-
-const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
-const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-let currentUser = null;
-let userProfile = null;
-let debtsData = [];
-let activityData = [];
-let filter = 'all';
-let isSignUpMode = false;
-
-const money = n => 'NT$ ' + Number(n || 0).toLocaleString('zh-TW');
-const today = () => new Date().toISOString().slice(0, 10);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function toast(s) {
-  const t = document.getElementById('toast');
-  t.textContent = s;
-  t.style.display = 'block';
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => t.style.display = 'none', 2800);
-}
-function openModal(id) { document.getElementById(id).classList.add('show'); }
-function closeModal(id) { document.getElementById(id).classList.remove('show'); }
-
-function showResultModal(title, message, note = '') {
-  document.getElementById('resultTitle').textContent = title;
-  document.getElementById('resultMessage').innerHTML = message;
-  const noteEl = document.getElementById('resultNote');
-  if (note) { noteEl.textContent = note; noteEl.style.display = 'block'; }
-  else { noteEl.style.display = 'none'; }
-  openModal('resultModal');
-}
-
-function toggleAuthMode() {
-  isSignUpMode = !isSignUpMode;
-  document.getElementById('authSubmitBtn').textContent = isSignUpMode ? '建立新帳號' : '登入帳號';
-  document.getElementById('authSwitchText').textContent = isSignUpMode ? '已經有帳號了？' : '還沒有帳號？';
-  document.getElementById('authSwitchLink').textContent = isSignUpMode ? '返回登入' : '立即免費註冊';
-}
-
-document.getElementById('authForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!sb) return toast('請先設定 SUPABASE_URL 與 SUPABASE_ANON_KEY');
-  const email = document.getElementById('authEmail').value.trim();
-  const password = document.getElementById('authPassword').value;
-  const btn = document.getElementById('authSubmitBtn');
-  btn.disabled = true;
-
-  try {
-    if (isSignUpMode) {
-      const { data, error } = await sb.auth.signUp({ email, password });
-      if (error) throw error;
-      if (data.session) {
-        toast('註冊並登入成功！');
-      } else {
-        showResultModal('請驗證您的信箱', `我們已寄出驗證信至 <b>${esc(email)}</b>，請點擊信中連結完成驗證後再登入。`);
-        toggleAuthMode();
-      }
-    } else {
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      toast('歡迎回來！');
-    }
-  } catch (err) {
-    toast(err.message || '驗證失敗，請檢查帳號密碼');
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-async function signInWithOAuth(provider) {
-  if (!sb) return toast('請先設定 SUPABASE_URL 與 SUPABASE_ANON_KEY');
-  const redirectUrl = window.location.origin + window.location.pathname;
-  const { error } = await sb.auth.signInWithOAuth({
-    provider,
-    options: { redirectTo: redirectUrl }
-  });
-  if (error) toast('第三方登入啟動失敗：' + error.message);
-}
-
-async function signOut() {
-  if (!sb) return;
-  await sb.auth.signOut();
-  closeModal('accountModal');
-  toast('已安全登出');
-}
-
-async function initApp(user) {
-  currentUser = user;
-  document.getElementById('authScreen').classList.add('hidden');
-  document.getElementById('appScreen').classList.remove('hidden');
-
-  if (window.location.hash && window.location.hash.includes('access_token')) {
-    history.replaceState(null, '', window.location.pathname + window.location.search);
-  }
-
-  try {
-    await sb.rpc('purge_expired_trash');
-  } catch (_e) {
-    // 函式若尚未建立或權限受限，不阻擋主畫面載入
-  }
-
-  try {
-    await loadAllData();
-  } catch (err) {
-    toast('載入資料時發生問題：' + (err?.message || '未知錯誤'));
-  }
-}
-
-function showLoginScreen() {
-  currentUser = null;
-  document.getElementById('appScreen').classList.add('hidden');
-  document.getElementById('authScreen').classList.remove('hidden');
-}
-
-async function loadAllData() {
-  if (!currentUser) return;
-
-  const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
-  userProfile = prof || {
-    display_name: currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || (currentUser.email || '').split('@')[0],
-    line_user_id: '',
-    notify_line: false
-  };
-  document.getElementById('userDisplay').textContent = userProfile.display_name || currentUser.email;
-
-  const badge = document.getElementById('lineBadge');
-  if (userProfile.notify_line && userProfile.line_user_id) {
-    badge.textContent = '已啟用推播';
-    badge.className = 'pill ok';
-  } else {
-    badge.textContent = '未綁定';
-    badge.className = 'pill';
-  }
-
-  const { data: debts, error: debtErr } = await sb
-    .from('debts')
-    .select('*, payments(*)')
-    .order('created_at', { ascending: false });
-
-  if (debtErr) {
-    document.getElementById('debtList').innerHTML = `<div class="empty">讀取資料失敗：${esc(debtErr.message)}<br><small>請確認資料表與 RLS 政策是否已建立</small></div>`;
-    return;
-  }
-
-  const now = Date.now();
-  debtsData = (debts || []).filter(d => !d.deleted_at || (now - new Date(d.deleted_at).getTime() < SEVEN_DAYS_MS));
-
-  const { data: acts } = await sb
-    .from('activity_logs')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(10);
-  activityData = acts || [];
-
-  render();
-}
-
-async function addLog(title, detail, debtId = null) {
-  if (!currentUser) return;
-  await sb.from('activity_logs').insert({
-    user_id: currentUser.id,
-    debt_id: debtId,
-    title,
-    detail
-  });
-}
-
-function balance(d) {
-  const paid = (d.payments || []).filter(p => p.status === 'confirmed').reduce((s, p) => s + Number(p.amount), 0);
-  return Math.max(0, Number(d.amount) - paid);
-}
-function pending(d) {
-  return (d.payments || []).filter(p => p.status === 'pending');
-}
-function daysLeft(deletedAt) {
-  const diff = SEVEN_DAYS_MS - (Date.now() - new Date(deletedAt).getTime());
-  return Math.max(1, Math.ceil(diff / (24 * 60 * 60 * 1000)));
-}
-
-function render() {
-  const activeDebts = debtsData.filter(d => !d.deleted_at);
-  const trashDebts = debtsData.filter(d => d.deleted_at);
-
-  document.getElementById('trashTabBtn').textContent = `垃圾桶 (${trashDebts.length})`;
-
-  const owed = activeDebts.reduce((s, d) => s + balance(d), 0);
-  const paid = activeDebts.reduce((s, d) => s + (d.payments || []).filter(p => p.status === 'confirmed').reduce((a, p) => a + Number(p.amount), 0), 0);
-  const pend = activeDebts.reduce((s, d) => s + pending(d).reduce((a, p) => a + Number(p.amount), 0), 0);
-
-  document.getElementById('totalOwed').textContent = money(owed);
-  document.getElementById('totalPaid').textContent = money(paid);
-  document.getElementById('totalPending').textContent = money(pend);
-  document.getElementById('peopleCount').textContent = new Set(activeDebts.filter(d => balance(d) > 0).map(d => d.person)).size + ' 人';
-
-  const bannerEl = document.getElementById('trashBanner');
-  bannerEl.innerHTML = filter === 'trash'
-    ? `<div class="trash-banner"><span>垃圾桶內的紀錄不會計入財務總覽，滿 7 天後將自動永久清除。</span></div>`
-    : '';
-
-  let list = [];
-  if (filter === 'trash') {
-    list = trashDebts.sort((a, b) => new Date(b.deleted_at) - new Date(a.deleted_at));
-  } else {
-    list = activeDebts.filter(d => filter === 'all' || (filter === 'open' && balance(d) > 0) || (filter === 'pending' && pending(d).length));
-  }
-
-  if (filter === 'trash') {
-    document.getElementById('debtList').innerHTML = list.length ? list.map(d => `
-      <div class="debt">
-        <div class="person">
-          <div class="avatar trashed">${esc(d.person.slice(0, 1))}</div>
+    <!-- 債權人登入與主畫面 -->
+    <div id="owner-view" class="hidden">
+      <div id="auth-card" class="card">
+        <h1>欠款簿｜個人欠款管理</h1>
+        <p class="muted">請先登入以管理借款紀錄、專屬分享連結與 LINE 通知。</p>
+        <div class="grid-2">
           <div>
-            <b>${esc(d.person)}</b>
-            <small>${esc(d.reason || '一般借款')} · 借款日 ${d.loan_date}</small>
-            <div style="margin-top:5px"><span class="pill danger">剩餘 ${daysLeft(d.deleted_at)} 天自動清除</span></div>
+            <label class="muted">Email</label>
+            <input type="email" id="auth-email" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label class="muted">密碼</label>
+            <input type="password" id="auth-password" placeholder="至少 6 位字元" />
           </div>
         </div>
-        <div class="money">
-          <b>${money(balance(d))}</b>
-          <small>原借款 ${money(d.amount)}</small>
-          <div class="actions">
-            <button class="mini" onclick="restoreDebt('${d.id}')">還原救回</button>
-            <button class="mini neutral" onclick="details('${d.id}')">明細</button>
-            <button class="mini danger" onclick="permDeleteDebt('${d.id}')">永久刪除</button>
+        <div class="row" style="margin-top: 12px;">
+          <button id="btn-login">登入</button>
+          <button id="btn-signup" class="secondary">註冊</button>
+          <button id="btn-google" class="secondary">Google 登入</button>
+        </div>
+        <div id="auth-msg" class="msg"></div>
+      </div>
+
+      <div id="dashboard" class="hidden">
+        <div class="card">
+          <div class="row" style="justify-content: space-between;">
+            <div>
+              <h2>欠款簿控制台</h2>
+              <div class="muted" id="user-email-label"></div>
+            </div>
+            <button id="btn-logout" class="secondary">登出</button>
           </div>
         </div>
-      </div>`).join('')
-    : '<div class="empty"><div class="symbol">🗑</div>垃圾桶目前是空的<br><small>刪除的紀錄會在這裡保留 7 天</small></div>';
-  } else {
-    document.getElementById('debtList').innerHTML = list.length ? list.map(d => `
-      <div class="debt">
-        <div class="person">
-          <div class="avatar">${esc(d.person.slice(0, 1))}</div>
-          <div>
-            <b>${esc(d.person)}</b>
-            <small>${esc(d.reason || '一般借款')} · ${d.loan_date}</small>
-            <div style="margin-top:5px">
-              ${balance(d) === 0 ? '<span class="pill ok">已結清</span>' : pending(d).length ? '<span class="pill pending">有待確認回報</span>' : '<span class="pill">未結清</span>'}
+
+        <!-- 債權人自己的 LINE 通知設定 -->
+        <div class="card">
+          <h3>我的 LINE 通知設定</h3>
+          <div class="row">
+            <label class="row" style="gap: 6px; margin: 0;">
+              <input type="checkbox" id="owner-notify-line" style="width: auto;" />
+              <span>有人回報還款時接收 LINE 通知</span>
+            </label>
+            <button id="btn-save-owner-line" class="secondary">儲存設定</button>
+            <button id="btn-owner-bind-code" class="secondary">產生我的 LINE 綁定碼</button>
+          </div>
+          <div id="owner-line-info" class="msg muted"></div>
+        </div>
+
+        <!-- 新增借款（自動歸戶到 borrower_links） -->
+        <div class="card">
+          <h3>新增借款紀錄</h3>
+          <div class="grid-2">
+            <div>
+              <label class="muted">選擇現有借款人（同一個人請選同一個，會自動合併算餘額）</label>
+              <select id="debt-existing-borrower">
+                <option value="">-- 新增或輸入借款人姓名 --</option>
+              </select>
+            </div>
+            <div>
+              <label class="muted">借款人姓名</label>
+              <input type="text" id="debt-person" placeholder="例如：小明" />
+            </div>
+            <div>
+              <label class="muted">借款金額</label>
+              <input type="number" id="debt-amount" min="1" placeholder="例如：1000" />
+            </div>
+            <div>
+              <label class="muted">借款日期</label>
+              <input type="date" id="debt-date" />
+            </div>
+            <div>
+              <label class="muted">事由（選填）</label>
+              <input type="text" id="debt-reason" placeholder="例如：代墊餐費" />
+            </div>
+            <div>
+              <label class="muted">備註（選填）</label>
+              <input type="text" id="debt-note" placeholder="選填" />
             </div>
           </div>
-        </div>
-        <div class="money">
-          <b>${money(balance(d))}</b>
-          <small>原借款 ${money(d.amount)}</small>
-          <div class="actions">
-            ${balance(d) > 0 ? `<button class="mini" onclick="report('${d.id}')">回報還款</button>` : ''}
-            <button class="mini neutral" onclick="details('${d.id}')">明細</button>
-            <button class="mini neutral" onclick="editDebt('${d.id}')">編輯</button>
-            <button class="mini danger" onclick="deleteDebt('${d.id}')">刪除</button>
+          <div style="margin-top: 12px;">
+            <button id="btn-add-debt">新增借款</button>
           </div>
+          <div id="debt-msg" class="msg"></div>
         </div>
-      </div>`).join('')
-    : '<div class="empty"><div class="symbol">▤</div>沒有符合條件的欠款紀錄<br><small>按「新增借款」開始建立第一筆紀錄</small></div>';
-  }
 
-  const ps = activeDebts.flatMap(d => pending(d).map(p => ({ ...p, person: d.person, debtId: d.id })));
-  document.getElementById('pendingCount').textContent = ps.length + ' 筆';
-  document.getElementById('pendingList').innerHTML = ps.length ? ps.map(p => `
-    <div class="activity">
-      <b>${esc(p.person)} 回報 ${money(p.amount)}</b>
-      <small>${esc(p.method)} · ${p.payment_date}</small>
-      <div class="actions">
-        <button class="mini" onclick="confirmPay('${p.debtId}','${p.id}')">確認收到</button>
-        <button class="mini neutral" onclick="rejectPay('${p.debtId}','${p.id}')">退回</button>
+        <!-- 待確認的還款回報 -->
+        <div class="card">
+          <h3>待確認還款回報</h3>
+          <div id="pending-payments-list" class="muted">載入中...</div>
+        </div>
+
+        <!-- 借款人專屬連結與尚欠總覽 -->
+        <div class="card">
+          <h3>借款人專屬連結與欠款總覽</h3>
+          <div id="borrowers-list" class="muted">載入中...</div>
+        </div>
       </div>
-    </div>`).join('') : '<div class="empty"><div class="symbol">✓</div>目前沒有待確認項目</div>';
-
-  document.getElementById('activity').innerHTML = activityData.length ? activityData.slice(0, 7).map(a => `
-    <div class="activity">
-      <b>${esc(a.title)}</b>
-      <small>${esc(a.detail)} · ${new Date(a.created_at).toLocaleString('zh-TW')}</small>
-    </div>`).join('') : '<div class="empty">尚無活動紀錄</div>';
-}
-
-document.getElementById('debtForm').date.value = today();
-document.getElementById('debtForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const payload = {
-    owner_id: currentUser.id,
-    person: f.get('person').trim(),
-    amount: Number(f.get('amount')),
-    loan_date: f.get('date'),
-    reason: f.get('reason').trim(),
-    note: f.get('note').trim()
-  };
-  const { data: inserted, error } = await sb.from('debts').insert(payload).select().single();
-  if (error) return toast('新增失敗：' + error.message);
-
-  await addLog('新增借款：' + payload.person, money(payload.amount), inserted.id);
-  e.target.reset();
-  e.target.date.value = today();
-  closeModal('debtModal');
-  toast('借款紀錄已儲存至雲端');
-  await loadAllData();
-});
-
-function editDebt(id) {
-  const d = debtsData.find(x => x.id === id);
-  if (!d) return;
-  const f = document.getElementById('editDebtForm');
-  f.reset();
-  f.debtId.value = d.id;
-  f.person.value = d.person;
-  f.amount.value = d.amount;
-  f.date.value = d.loan_date;
-  f.reason.value = d.reason || '';
-  f.note.value = d.note || '';
-  const confirmed = (d.payments || []).filter(p => p.status === 'confirmed').reduce((s, p) => s + Number(p.amount), 0);
-  f.amount.min = Math.max(1, confirmed);
-  document.getElementById('editDebtNotice').textContent = confirmed
-    ? `已確認還款共 ${money(confirmed)}。借款金額不可低於已確認還款總額；既有還款紀錄會保留。`
-    : '修改資料不會更動既有還款紀錄。';
-  openModal('editDebtModal');
-}
-
-document.getElementById('editDebtForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const d = debtsData.find(x => x.id === f.get('debtId'));
-  if (!d) return;
-  const amount = Number(f.get('amount'));
-  const confirmed = (d.payments || []).filter(p => p.status === 'confirmed').reduce((s, p) => s + Number(p.amount), 0);
-  if (!Number.isFinite(amount) || amount < 1 || amount < confirmed) {
-    return toast('借款金額不可低於已確認還款總額');
-  }
-  const oldPerson = d.person;
-  const newPerson = String(f.get('person')).trim();
-  const { error } = await sb.from('debts').update({
-    person: newPerson,
-    amount,
-    loan_date: f.get('date'),
-    reason: String(f.get('reason') || '').trim(),
-    note: String(f.get('note') || '').trim()
-  }).eq('id', d.id);
-
-  if (error) return toast('更新失敗：' + error.message);
-
-  await addLog('編輯借款紀錄：' + newPerson, oldPerson !== newPerson ? `姓名由 ${oldPerson} 修改；借款金額 ${money(amount)}` : `借款資料已更新；金額 ${money(amount)}`, d.id);
-  closeModal('editDebtModal');
-  await loadAllData();
-  const updated = debtsData.find(x => x.id === d.id);
-  showResultModal(
-    '編輯已儲存',
-    `已成功更新「<b>${esc(newPerson)}</b>」的借款資料。<br>更新後借款金額：<b>${money(amount)}</b>（目前未還餘額：<b>${money(updated ? balance(updated) : 0)}</b>）。`,
-    '所有的既有還款明細皆已完整保留。'
-  );
-});
-
-let pendingDeleteDebtId = null;
-function deleteDebt(id) {
-  const d = debtsData.find(x => x.id === id);
-  if (!d) return;
-  pendingDeleteDebtId = id;
-  document.getElementById('deleteDebtMessage').textContent = `確定要將「${d.person}」的借款紀錄移至垃圾桶嗎？目前未還金額：${money(balance(d))}，原借款：${money(d.amount)}。`;
-  openModal('deleteDebtModal');
-}
-
-async function confirmDeleteDebt() {
-  if (!pendingDeleteDebtId) return;
-  const d = debtsData.find(x => x.id === pendingDeleteDebtId);
-  if (!d) return;
-  const name = d.person;
-  const { error } = await sb.from('debts').update({ deleted_at: new Date().toISOString() }).eq('id', d.id);
-  if (error) return toast('刪除失敗：' + error.message);
-
-  await addLog('移至垃圾桶：' + name, '紀錄已移入垃圾桶，將於 7 天後自動清除', d.id);
-  pendingDeleteDebtId = null;
-  closeModal('deleteDebtModal');
-  await loadAllData();
-  showResultModal(
-    '已移至垃圾桶',
-    `「<b>${esc(name)}</b>」的借款紀錄已暫時移除，不再計入財務統計。`,
-    '若反悔或誤刪，請於 7 天內切換至上方的「垃圾桶」分頁進行還原。'
-  );
-}
-
-async function restoreDebt(id) {
-  const d = debtsData.find(x => x.id === id);
-  if (!d) return;
-  const { error } = await sb.from('debts').update({ deleted_at: null }).eq('id', id);
-  if (error) return toast('還原失敗：' + error.message);
-
-  await addLog('從垃圾桶還原：' + d.person, '已救回借款紀錄並恢復計算', id);
-  await loadAllData();
-  showResultModal(
-    '紀錄已還原',
-    `「<b>${esc(d.person)}</b>」的借款紀錄（原借款 ${money(d.amount)}）已成功救回！`,
-    '該筆資料及其還款明細已重新回到正常列表中。'
-  );
-}
-
-let pendingPermDeleteId = null;
-function permDeleteDebt(id) {
-  const d = debtsData.find(x => x.id === id);
-  if (!d) return;
-  pendingPermDeleteId = id;
-  document.getElementById('permDeleteMessage').textContent = `確定要立即永久刪除「${d.person}」（原借款 ${money(d.amount)}）的紀錄嗎？`;
-  openModal('permDeleteModal');
-}
-
-async function confirmPermDelete() {
-  if (!pendingPermDeleteId) return;
-  const d = debtsData.find(x => x.id === pendingPermDeleteId);
-  if (!d) return;
-  const name = d.person;
-  const { error } = await sb.from('debts').delete().eq('id', d.id);
-  if (error) return toast('永久刪除失敗：' + error.message);
-
-  await addLog('永久刪除紀錄：' + name, '已從垃圾桶徹底移除');
-  pendingPermDeleteId = null;
-  closeModal('permDeleteModal');
-  await loadAllData();
-  showResultModal('已永久刪除', `「<b>${esc(name)}</b>」的借款紀錄已從雲端資料庫徹底清除。`);
-}
-
-function report(id) {
-  const d = debtsData.find(x => x.id === id);
-  const f = document.getElementById('repayForm');
-  f.reset();
-  f.debtId.value = id;
-  f.date.value = today();
-  document.getElementById('repayBalance').textContent = d.person + ' 尚欠 ' + money(balance(d));
-  f.amount.max = balance(d);
-  openModal('repayModal');
-}
-
-document.getElementById('repayForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const d = debtsData.find(x => x.id === f.get('debtId'));
-  const amt = Number(f.get('amount'));
-  if (!d || amt <= 0 || amt > balance(d)) return toast('金額不可超過目前未還餘額');
-
-  const { error } = await sb.from('payments').insert({
-    debt_id: d.id,
-    reporter_id: currentUser.id,
-    amount: amt,
-    payment_date: f.get('date'),
-    method: f.get('method'),
-    note: f.get('note').trim(),
-    status: 'pending'
-  });
-  if (error) return toast('送出回報失敗：' + error.message);
-
-  await addLog(d.person + ' 回報還款', money(amt) + ' · ' + f.get('method') + ' · 待確認', d.id);
-  closeModal('repayModal');
-  toast('已送出回報，等待確認');
-  await loadAllData();
-});
-
-async function confirmPay(did, pid) {
-  const d = debtsData.find(x => x.id === did);
-  const p = (d?.payments || []).find(x => x.id === pid);
-  if (!d || !p) return;
-  const { error } = await sb.from('payments').update({ status: 'confirmed' }).eq('id', pid);
-  if (error) return toast('操作失敗：' + error.message);
-
-  await addLog('確認收到 ' + d.person + ' 還款', money(p.amount) + ' · ' + p.method, did);
-  toast('已確認收款，欠款餘額已更新');
-  await loadAllData();
-}
-
-async function rejectPay(did, pid) {
-  const d = debtsData.find(x => x.id === did);
-  const p = (d?.payments || []).find(x => x.id === pid);
-  if (!d || !p) return;
-  const { error } = await sb.from('payments').update({ status: 'rejected' }).eq('id', pid);
-  if (error) return toast('操作失敗：' + error.message);
-
-  await addLog('退回 ' + d.person + ' 的還款回報', money(p.amount), did);
-  toast('已退回回報，欠款餘額不變');
-  await loadAllData();
-}
-
-function details(id) {
-  const d = debtsData.find(x => x.id === id);
-  if (!d) return;
-  document.getElementById('detailsTitle').textContent = `${d.person} · 借款明細`;
-  const payments = d.payments || [];
-  const rows = payments.length
-    ? payments.map(p => `<div class="activity"><b>${money(p.amount)}（${p.status === 'confirmed' ? '已確認' : p.status === 'pending' ? '待確認' : '已退回'}）</b><small>${p.payment_date} · ${esc(p.method)}${p.note ? ' · ' + esc(p.note) : ''}</small></div>`).join('')
-    : '<div class="empty" style="padding:20px 0">尚無還款紀錄</div>';
-
-  document.getElementById('detailsBody').innerHTML = `
-    <div class="notice" style="margin-top:0">
-      原借款金額：<b>${money(d.amount)}</b><br>
-      目前未還餘額：<b>${money(balance(d))}</b><br>
-      借款日期：${d.loan_date}${d.reason ? `<br>原因：${esc(d.reason)}` : ''}${d.note ? `<br>備註：${esc(d.note)}` : ''}
     </div>
-    <div style="font-weight:650;font-size:13px;margin-bottom:6px">還款紀錄</div>
-    ${rows}
-  `;
-  openModal('detailsModal');
-}
+  </div>
 
-function openAccountModal() {
-  const f = document.getElementById('profileForm');
-  f.display_name.value = userProfile?.display_name || '';
-  f.line_user_id.value = userProfile?.line_user_id || '';
-  f.notify_line.checked = Boolean(userProfile?.notify_line);
-  openModal('accountModal');
-}
+  <script>
+    const SUPABASE_URL = "https://tuwchfprjueiqazrpfpv.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "請填入你的_SUPABASE_PUBLISHABLE_KEY";
+    const EDGE_NOTIFY_URL = `${SUPABASE_URL}/functions/v1/send-line-notify`;
 
-document.getElementById('profileForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const { error } = await sb.from('profiles').upsert({
-    id: currentUser.id,
-    email: currentUser.email,
-    display_name: f.get('display_name').trim(),
-    line_user_id: f.get('line_user_id').trim(),
-    notify_line: document.getElementById('notifyLineCheck').checked
-  });
-  if (error) return toast('儲存設定失敗：' + error.message);
-  closeModal('accountModal');
-  toast('個人與 LINE 通知設定已儲存');
-  await loadAllData();
-});
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  filter = b.dataset.filter;
-  render();
-}));
+    const shareParams = new URLSearchParams(window.location.search);
+    const shareToken = shareParams.get("share");
 
-if (sb) {
-  sb.auth.getSession().then(({ data }) => {
-    if (data?.session?.user) initApp(data.session.user);
-    else showLoginScreen();
-  });
+    let currentUser = null;
+    let borrowersCache = [];
 
-  sb.auth.onAuthStateChange((_event, session) => {
-    if (session?.user) initApp(session.user);
-    else showLoginScreen();
-  });
-}
-</script>
+    function fmtMoney(n) {
+      return `$${Number(n || 0).toLocaleString()}`;
+    }
+
+    function setMsg(el, text, isError = false) {
+      el.textContent = text;
+      el.style.color = isError ? "#dc2626" : "#0f766e";
+    }
+
+    // ==================== 1. 借款人專屬連結模式 ====================
+    async function initShareMode(token) {
+      document.getElementById("share-view").classList.remove("hidden");
+      await refreshShareLedger(token);
+
+      document.getElementById("btn-share-bind-code").addEventListener("click", async () => {
+        const resEl = document.getElementById("share-bind-result");
+        resEl.textContent = "產生中...";
+        const { data, error } = await sb.rpc("create_borrower_bind_code", {
+          p_share_token: token,
+        });
+        if (error) {
+          setMsg(resEl, `產生失敗：${error.message}`, true);
+          return;
+        }
+        resEl.innerHTML = `
+          <div>你的 6 位數綁定碼：</div>
+          <div class="code-box">${data}</div>
+          <div class="muted" style="margin-top: 8px;">請加官方帳號好友並傳送這組數字，收到回覆即完成綁定。</div>
+        `;
+      });
+
+      document.getElementById("btn-report-payment").addEventListener("click", async () => {
+        const msgEl = document.getElementById("report-msg");
+        const amount = Number(document.getElementById("report-amount").value);
+        const note = document.getElementById("report-note").value.trim();
+
+        if (!amount || amount <= 0) {
+          setMsg(msgEl, "請輸入有效的還款金額", true);
+          return;
+        }
+
+        msgEl.textContent = "送出中...";
+        const { data, error } = await sb.rpc("submit_borrower_payment", {
+          p_share_token: token,
+          p_amount: amount,
+          p_note: note || null,
+        });
+
+        if (error || !data?.ok) {
+          setMsg(msgEl, `回報失敗：${data?.error || error?.message || "未知錯誤"}`, true);
+          return;
+        }
+
+        // 呼叫 Edge Function 通知債權人（失敗不阻斷主流程）
+        try {
+          await fetch(EDGE_NOTIFY_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            },
+            body: JSON.stringify({
+              type: "payment_reported",
+              ownerId: data.owner_id,
+              borrowerName: data.borrower_name,
+              amount: data.amount,
+              note,
+            }),
+          });
+        } catch (e) {
+          console.warn("通知債權人失敗：", e);
+        }
+
+        document.getElementById("report-amount").value = "";
+        document.getElementById("report-note").value = "";
+        setMsg(msgEl, "還款回報已送出，等待債權人確認！");
+        await refreshShareLedger(token);
+      });
+    }
+
+    async function refreshShareLedger(token) {
+      const { data, error } = await sb.rpc("get_borrower_ledger", {
+        p_share_token: token,
+      });
+
+      if (error || data?.error) {
+        document.getElementById("share-title").textContent = "無效的分享連結";
+        document.getElementById("share-line-status").textContent = "請向債權人索取最新的專屬連結。";
+        return;
+      }
+
+      document.getElementById("share-title").textContent = `${data.borrower_name} 的欠款明細`;
+      document.getElementById("share-line-status").textContent = data.is_line_bound
+        ? `LINE 通知：${data.notify_line ? "已綁定並啟用" : "已綁定但已關閉"}`
+        : "LINE 通知：尚未綁定";
+
+      document.getElementById("stat-total").textContent = fmtMoney(data.total_debt);
+      document.getElementById("stat-paid").textContent = fmtMoney(data.confirmed_paid);
+      document.getElementById("stat-remain").textContent = fmtMoney(data.remaining_amount);
+
+      const debtsEl = document.getElementById("share-debts-list");
+      const debts = data.debts || [];
+      debtsEl.innerHTML = debts.length
+        ? debts.map((d) => `
+            <div class="item">
+              <div class="row" style="justify-content: space-between;">
+                <strong>${fmtMoney(d.amount)}</strong>
+                <span class="muted">${d.loan_date || ""}</span>
+              </div>
+              <div class="muted">${d.reason || "無指定事由"}${d.note ? `｜${d.note}` : ""}</div>
+            </div>
+          `).join("")
+        : `<div class="muted">目前沒有借款紀錄。</div>`;
+
+      const paymentsEl = document.getElementById("share-payments-list");
+      const payments = data.payments || [];
+      paymentsEl.innerHTML = payments.length
+        ? payments.map((p) => {
+            const statusText =
+              p.status === "confirmed" ? "已確認" : p.status === "rejected" ? "已退回" : "待確認";
+            const badgeClass = p.status === "pending" ? "badge pending" : "badge";
+            return `
+              <div class="item">
+                <div class="row" style="justify-content: space-between;">
+                  <strong>${fmtMoney(p.amount)}</strong>
+                  <span class="${badgeClass}">${statusText}</span>
+                </div>
+                <div class="muted">${p.note || "無備註"}</div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="muted">目前沒有還款紀錄。</div>`;
+    }
+
+    // ==================== 2. 債權人後台模式 ====================
+    async function initOwnerMode() {
+      document.getElementById("owner-view").classList.remove("hidden");
+      document.getElementById("debt-date").valueAsDate = new Date();
+
+      const authMsg = document.getElementById("auth-msg");
+
+      document.getElementById("btn-login").addEventListener("click", async () => {
+        const email = document.getElementById("auth-email").value.trim();
+        const password = document.getElementById("auth-password").value;
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) setMsg(authMsg, error.message, true);
+      });
+
+      document.getElementById("btn-signup").addEventListener("click", async () => {
+        const email = document.getElementById("auth-email").value.trim();
+        const password = document.getElementById("auth-password").value;
+        const { error } = await sb.auth.signUp({ email, password });
+        if (error) setMsg(authMsg, error.message, true);
+        else setMsg(authMsg, "註冊成功，請依指示完成驗證後登入。");
+      });
+
+      document.getElementById("btn-google").addEventListener("click", async () => {
+        const { error } = await sb.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: window.location.origin + window.location.pathname },
+        });
+        if (error) setMsg(authMsg, error.message, true);
+      });
+
+      document.getElementById("btn-logout").addEventListener("click", async () => {
+        await sb.auth.signOut();
+      });
+
+      document.getElementById("debt-existing-borrower").addEventListener("change", (e) => {
+        const selected = borrowersCache.find((b) => b.id === e.target.value);
+        if (selected) {
+          document.getElementById("debt-person").value = selected.display_name;
+        }
+      });
+
+      document.getElementById("btn-save-owner-line").addEventListener("click", async () => {
+        const notifyLine = document.getElementById("owner-notify-line").checked;
+        const infoEl = document.getElementById("owner-line-info");
+        const { error } = await sb
+          .from("profiles")
+          .update({ notify_line: notifyLine })
+          .eq("id", currentUser.id);
+        if (error) setMsg(infoEl, `儲存失敗：${error.message}`, true);
+        else setMsg(infoEl, "已儲存 LINE 通知偏好。");
+      });
+
+      document.getElementById("btn-owner-bind-code").addEventListener("click", async () => {
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        const infoEl = document.getElementById("owner-line-info");
+        const { error } = await sb
+          .from("profiles")
+          .update({ line_bind_code: code })
+          .eq("id", currentUser.id);
+        if (error) {
+          setMsg(infoEl, `產生失敗：${error.message}`, true);
+          return;
+        }
+        infoEl.innerHTML = `
+          <div>你的 6 位數綁定碼：</div>
+          <div class="code-box">${code}</div>
+          <div class="muted" style="margin-top: 8px;">請在 LINE 官方帳號傳送這組數字完成綁定。</div>
+        `;
+      });
+
+      document.getElementById("btn-add-debt").addEventListener("click", async () => {
+        const msgEl = document.getElementById("debt-msg");
+        const selectedBorrowerId = document.getElementById("debt-existing-borrower").value;
+        const rawPerson = document.getElementById("debt-person").value.trim();
+        const amount = Number(document.getElementById("debt-amount").value);
+        const loanDate = document.getElementById("debt-date").value;
+        const reason = document.getElementById("debt-reason").value.trim();
+        const note = document.getElementById("debt-note").value.trim();
+
+        const personName = rawPerson || borrowersCache.find((b) => b.id === selectedBorrowerId)?.display_name || "";
+        if (!personName || !amount || amount <= 0) {
+          setMsg(msgEl, "請填寫借款人姓名與有效金額", true);
+          return;
+        }
+
+        let borrowerId = selectedBorrowerId || null;
+
+        // 若未指定現有借款人，先依去空白名稱找是否已有同人，沒有就建立 borrower_links
+        if (!borrowerId) {
+          const matched = borrowersCache.find(
+            (b) => b.display_name.trim() === personName.trim()
+          );
+          if (matched) {
+            borrowerId = matched.id;
+          } else {
+            const { data: created, error: createErr } = await sb
+              .from("borrower_links")
+              .insert({
+                owner_id: currentUser.id,
+                display_name: personName.trim(),
+                notify_line: true,
+              })
+              .select("id")
+              .single();
+            if (createErr) {
+              setMsg(msgEl, `建立借款人失敗：${createErr.message}`, true);
+              return;
+            }
+            borrowerId = created.id;
+          }
+        }
+
+        const { error: insertErr } = await sb.from("debts").insert({
+          owner_id: currentUser.id,
+          borrower_id: borrowerId,
+          person: personName,
+          amount,
+          loan_date: loanDate || new Date().toISOString().slice(0, 10),
+          reason: reason || null,
+          note: note || null,
+        });
+
+        if (insertErr) {
+          setMsg(msgEl, `新增失敗：${insertErr.message}`, true);
+          return;
+        }
+
+        document.getElementById("debt-amount").value = "";
+        document.getElementById("debt-reason").value = "";
+        document.getElementById("debt-note").value = "";
+        setMsg(msgEl, "已新增借款紀錄！");
+        await loadDashboard();
+      });
+
+      sb.auth.onAuthStateChange(async (_event, session) => {
+        currentUser = session?.user || null;
+        if (currentUser) {
+          document.getElementById("auth-card").classList.add("hidden");
+          document.getElementById("dashboard").classList.remove("hidden");
+          document.getElementById("user-email-label").textContent = `已登入：${currentUser.email}`;
+          await loadDashboard();
+        } else {
+          document.getElementById("auth-card").classList.remove("hidden");
+          document.getElementById("dashboard").classList.add("hidden");
+        }
+      });
+
+      const { data: { session } } = await sb.auth.getSession();
+      currentUser = session?.user || null;
+      if (currentUser) {
+        document.getElementById("auth-card").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        document.getElementById("user-email-label").textContent = `已登入：${currentUser.email}`;
+        await loadDashboard();
+      }
+    }
+
+    async function loadDashboard() {
+      // 1. 載入自己的 profile
+      const { data: profile } = await sb
+        .from("profiles")
+        .select("notify_line, line_user_id")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+      if (profile) {
+        document.getElementById("owner-notify-line").checked = Boolean(profile.notify_line);
+        document.getElementById("owner-line-info").textContent = profile.line_user_id
+          ? "已綁定 LINE 帳號"
+          : "尚未綁定 LINE 帳號（可按右側按鈕產生綁定碼）";
+      }
+
+      // 2. 載入借款人連結、借款與還款
+      const { data: borrowers } = await sb
+        .from("borrower_links")
+        .select("id, display_name, share_token, line_user_id, notify_line")
+        .eq("owner_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      borrowersCache = borrowers || [];
+
+      const selectEl = document.getElementById("debt-existing-borrower");
+      const prevVal = selectEl.value;
+      selectEl.innerHTML =
+        `<option value="">-- 新增或輸入借款人姓名 --</option>` +
+        borrowersCache
+          .map((b) => `<option value="${b.id}">${b.display_name}</option>`)
+          .join("");
+      selectEl.value = prevVal;
+
+      const { data: debts } = await sb
+        .from("debts")
+        .select("id, borrower_id, person, amount, loan_date, reason")
+        .eq("owner_id", currentUser.id)
+        .is("deleted_at", null);
+
+      const debtList = debts || [];
+      const debtIds = debtList.map((d) => d.id);
+
+      let paymentsList = [];
+      if (debtIds.length > 0) {
+        const { data: pays } = await sb
+          .from("payments")
+          .select("id, debt_id, amount, status, note, created_at")
+          .in("debt_id", debtIds)
+          .order("created_at", { ascending: false });
+        paymentsList = pays || [];
+      }
+
+      // 渲染待確認還款
+      const pendingList = paymentsList.filter((p) => p.status === "pending");
+      const pendingEl = document.getElementById("pending-payments-list");
+      if (!pendingList.length) {
+        pendingEl.innerHTML = `<div class="muted">目前沒有待確認的還款回報。</div>`;
+      } else {
+        pendingEl.innerHTML = pendingList
+          .map((p) => {
+            const debt = debtList.find((d) => d.id === p.debt_id);
+            const borrower = borrowersCache.find((b) => b.id === debt?.borrower_id);
+            const name = borrower?.display_name || debt?.person || "借款人";
+            return `
+              <div class="item">
+                <div class="row" style="justify-content: space-between;">
+                  <div>
+                    <strong>${name}</strong> 回報還款 <strong>${fmtMoney(p.amount)}</strong>
+                    <div class="muted">${p.note || "無備註"}</div>
+                  </div>
+                  <div class="row">
+                    <button onclick="confirmPayment('${p.id}', '${borrower?.id || ""}', ${p.amount})">確認收款並通知</button>
+                    <button class="secondary" onclick="rejectPayment('${p.id}')">退回</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // 渲染借款人專屬連結與尚欠總覽
+      const borrowersEl = document.getElementById("borrowers-list");
+      if (!borrowersCache.length) {
+        borrowersEl.innerHTML = `<div class="muted">尚無借款人紀錄，新增借款後會自動建立專屬連結。</div>`;
+      } else {
+        borrowersEl.innerHTML = borrowersCache
+          .map((b) => {
+            const bDebts = debtList.filter((d) => d.borrower_id === b.id);
+            const bDebtIds = new Set(bDebts.map((d) => d.id));
+            const total = bDebts.reduce((s, d) => s + Number(d.amount || 0), 0);
+            const paid = paymentsList
+              .filter((p) => bDebtIds.has(p.debt_id) && p.status === "confirmed")
+              .reduce((s, p) => s + Number(p.amount || 0), 0);
+            const remain = Math.max(total - paid, 0);
+            const link = `${window.location.origin}${window.location.pathname}?share=${b.share_token}`;
+
+            return `
+              <div class="item">
+                <div class="row" style="justify-content: space-between;">
+                  <div>
+                    <strong>${b.display_name}</strong>
+                    <span class="badge" style="margin-left: 6px;">${b.line_user_id ? "LINE 已綁定" : "LINE 未綁定"}</span>
+                  </div>
+                  <div>尚欠：<strong>${fmtMoney(remain)}</strong> <span class="muted">/ 總計 ${fmtMoney(total)}</span></div>
+                </div>
+                <div class="muted" style="margin-top: 6px; word-break: break-all;">專屬連結：${link}</div>
+                <div style="margin-top: 8px;">
+                  <button class="secondary" onclick="copyShareLink('${link}')">複製專屬連結</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    window.copyShareLink = async function (link) {
+      try {
+        await navigator.clipboard.writeText(link);
+        alert("已複製專屬連結！");
+      } catch {
+        prompt("請手動複製連結：", link);
+      }
+    };
+
+    window.confirmPayment = async function (paymentId, borrowerId, amount) {
+      const { error } = await sb
+        .from("payments")
+        .update({ status: "confirmed" })
+        .eq("id", paymentId);
+
+      if (error) {
+        alert(`確認失敗：${error.message}`);
+        return;
+      }
+
+      // 呼叫 Edge Function 通知借款人並回報最新尚欠餘額
+      if (borrowerId) {
+        try {
+          await fetch(EDGE_NOTIFY_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            },
+            body: JSON.stringify({
+              type: "payment_confirmed",
+              borrowerId,
+              amount: Number(amount),
+            }),
+          });
+        } catch (e) {
+          console.warn("通知借款人失敗：", e);
+        }
+      }
+
+      await loadDashboard();
+    };
+
+    window.rejectPayment = async function (paymentId) {
+      const { error } = await sb
+        .from("payments")
+        .update({ status: "rejected" })
+        .eq("id", paymentId);
+      if (error) {
+        alert(`退回失敗：${error.message}`);
+        return;
+      }
+      await loadDashboard();
+    };
+
+    if (shareToken) {
+      initShareMode(shareToken);
+    } else {
+      initOwnerMode();
+    }
+  </script>
 </body>
 </html>
