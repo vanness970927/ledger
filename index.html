@@ -5,7 +5,7 @@
 <title>欠款簿｜個人欠款管理</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f5f7f6;--card:#fff;--ink:#18231f;--muted:#75817b;--line:#e7ece9;--green:#167653;--green2:#e8f4ee;--orange:#a75a12;--orange2:#fff3e5;--red:#b54747;--shadow:0 8px 28px #20352a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.user{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#52615a;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}.user:hover{border-color:#cbd9d1}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:12px 0 20px}.hero h2{font-size:25px;margin:0 0 4px}.hero p{color:var(--muted);margin:0}.btn{padding:10px 15px;border-radius:11px;background:var(--green);color:#fff;font-weight:650}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.soft{background:var(--green2);color:var(--green)}.btn.danger{background:#fff1f1;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px}.card{padding:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.cardhead h3{margin:0;font-size:16px}.muted{color:var(--muted)}.tabs{display:flex;gap:6px;background:#f1f4f2;border-radius:10px;padding:4px;flex-wrap:wrap}.tab{padding:7px 10px;border-radius:8px;background:transparent;color:#65716b;font-size:12px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000c}.tab.trash-tab.active{color:var(--red)}.debt{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.debt:first-child{border-top:0}.person{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:39px;height:39px;border-radius:13px;background:#edf3ef;color:var(--green);display:grid;place-items:center;font-weight:750;flex:none}.avatar.trashed{background:#f5ecec;color:var(--red)}.person b{display:block}.person small{color:var(--muted);font-size:12px}.money{text-align:right;white-space:nowrap}.money b{display:block;font-size:16px}.money small{font-size:11px;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;background:#f0f2f1;color:#65716b}.pill.pending{background:var(--orange2);color:var(--orange)}.pill.ok{background:var(--green2);color:var(--green)}.pill.danger{background:#fff1f1;color:var(--red)}.activity{padding:12px 0;border-top:1px solid var(--line);font-size:13px}.activity:first-child{border-top:0}.activity b{display:block}.activity small{color:var(--muted)}.empty{text-align:center;padding:36px 10px;color:var(--muted)}.empty .symbol{font-size:28px;margin-bottom:8px}.actions{display:flex;gap:7px;justify-content:flex-end;margin-top:9px}.mini{font-size:11px;padding:6px 9px;border-radius:8px;background:var(--green2);color:var(--green)}.mini.neutral{background:#f2f4f3;color:#58645e}.mini.danger{background:#fff1f1;color:var(--red)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:650;color:#53615a}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7eb49b;box-shadow:0 0 0 3px #16765312}.field textarea{min-height:70px;resize:vertical}.modal{position:fixed;inset:0;background:#10201970;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{background:#fff;width:min(490px,100%);max-height:90vh;overflow:auto;border-radius:19px;padding:21px;box-shadow:0 20px 70px #0003}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h3{margin:0}.close{background:#f1f3f2;border-radius:9px;width:32px;height:32px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{font-size:12px;color:var(--muted);background:#f6f8f7;padding:10px;border-radius:10px;margin:12px 0}.trash-banner{font-size:12px;color:#8a4343;background:#fff6f6;border:1px solid #f2dada;padding:10px 12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.footer{font-size:11px;color:#87928c;text-align:center;margin:22px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20352b;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;font-size:13px}
+:root{--bg:#f5f7f6;--card:#fff;--ink:#18231f;--muted:#75817b;--line:#e7ece9;--green:#167653;--green2:#e8f4ee;--orange:#a75a12;--orange2:#fff3e5;--red:#b54747;--shadow:0 8px 28px #20352a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.user{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#52615a;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}.user:hover{border-color:#cbd9d1}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:12px 0 20px}.hero h2{font-size:25px;margin:0 0 4px}.hero p{color:var(--muted);margin:0}.btn{padding:10px 15px;border-radius:11px;background:var(--green);color:#fff;font-weight:650}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.soft{background:var(--green2);color:var(--green)}.btn.danger{background:#fff1f1;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px}.card{padding:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.cardhead h3{margin:0;font-size:16px}.muted{color:var(--muted)}.tabs{display:flex;gap:6px;background:#f1f4f2;border-radius:10px;padding:4px;flex-wrap:wrap}.tab{padding:7px 10px;border-radius:8px;background:transparent;color:#65716b;font-size:12px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000c}.tab.trash-tab.active{color:var(--red)}.debt{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.debt:first-child{border-top:0}.person{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:39px;height:39px;border-radius:13px;background:#edf3ef;color:var(--green);display:grid;place-items:center;font-weight:750;flex:none}.avatar.trashed{background:#f5ecec;color:var(--red)}.person b{display:block}.person small{color:var(--muted);font-size:12px}.money{text-align:right;white-space:nowrap}.money b{display:block;font-size:16px}.money small{font-size:11px;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;background:#f0f2f1;color:#65716b}.pill.pending{background:var(--orange2);color:var(--orange)}.pill.ok{background:var(--green2);color:var(--green)}.pill.danger{background:#fff1f1;color:var(--red)}.activity{padding:12px 0;border-top:1px solid var(--line);font-size:13px}.activity:first-child{border-top:0}.activity b{display:block}.activity small{color:var(--muted)}.empty{text-align:center;padding:36px 10px;color:var(--muted)}.empty .symbol{font-size:28px;margin-bottom:8px}.actions{display:flex;gap:7px;justify-content:flex-end;margin-top:9px;flex-wrap:wrap}.mini{font-size:11px;padding:6px 9px;border-radius:8px;background:var(--green2);color:var(--green)}.mini.neutral{background:#f2f4f3;color:#58645e}.mini.danger{background:#fff1f1;color:var(--red)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:650;color:#53615a}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7eb49b;box-shadow:0 0 0 3px #16765312}.field textarea{min-height:70px;resize:vertical}.modal{position:fixed;inset:0;background:#10201970;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{background:#fff;width:min(490px,100%);max-height:90vh;overflow:auto;border-radius:19px;padding:21px;box-shadow:0 20px 70px #0003}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h3{margin:0}.close{background:#f1f3f2;border-radius:9px;width:32px;height:32px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{font-size:12px;color:var(--muted);background:#f6f8f7;padding:10px;border-radius:10px;margin:12px 0}.trash-banner{font-size:12px;color:#8a4343;background:#fff6f6;border:1px solid #f2dada;padding:10px 12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.footer{font-size:11px;color:#87928c;text-align:center;margin:22px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20352b;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;font-size:13px}
 .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .auth-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);width:min(420px,100%);padding:28px}
 .auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
@@ -17,8 +17,9 @@
 .oauth-btn.line{background:#06c75512;border-color:#06c75540;color:#059640}
 .auth-switch{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
 .auth-switch a{color:var(--green);font-weight:650;text-decoration:none;cursor:pointer}
-.bind-code-box{font-size:24px;font-weight:800;letter-spacing:5px;background:var(--green2);color:var(--green);padding:10px 14px;border-radius:12px;text-align:center;margin:8px 0}
-.share-link-box{font-size:12px;background:#f6f8f7;border:1px solid var(--line);border-radius:10px;padding:8px 10px;word-break:break-all;color:#52615a}
+.bind-box{margin-top:10px;padding:12px;border-radius:12px;background:var(--green2);color:var(--green);text-align:center}
+.bind-code{font-size:26px;font-weight:800;letter-spacing:6px;margin:4px 0}
+.share-link-box{background:#f6f8f7;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:#53615a;word-break:break-all;margin-top:8px}
 .hidden{display:none!important}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.shell{padding:17px}.hero{align-items:start;flex-direction:column}.hero .btn{width:100%}.top{margin-bottom:20px}}@media(max-width:420px){.stat strong{font-size:21px}.card{padding:14px}.debt{align-items:flex-start}.actions{flex-wrap:wrap}.formrow{grid-template-columns:1fr}}
 </style></head>
@@ -30,38 +31,35 @@
     <div class="brand">
       <div class="logo">欠</div>
       <div>
-        <h1 id="shareHeaderTitle">欠款簿｜欠款查詢</h1>
-        <p id="shareHeaderSub">借款人專屬連結 · 即時查看餘額與回報還款</p>
+        <h1 id="shareTitle">欠款簿｜借款人查詢</h1>
+        <p id="shareSubtitle">專屬連結 · 即時查看餘額、回報還款與綁定 LINE 通知</p>
       </div>
     </div>
-    <span class="pill ok" id="shareLinePill">LINE 通知狀態</span>
+    <span class="pill" id="shareLinePill">LINE 通知未綁定</span>
   </header>
 
   <section class="hero">
     <div>
-      <h2 id="shareBorrowerHeading">欠款總覽</h2>
-      <p id="shareBorrowerDesc">查看目前尚欠餘額、綁定 LINE 通知，或直接回報還款</p>
+      <h2 id="shareBorrowerName">欠款總覽</h2>
+      <p>可在此查詢尚欠餘額、送出還款回報，或產生 6 位數綁定碼接收 LINE 通知</p>
     </div>
     <button type="button" class="btn soft" onclick="generateShareBindCode()">產生 6 位數 LINE 綁定碼</button>
   </section>
 
   <section class="stats" style="grid-template-columns:repeat(3,1fr)">
-    <div class="stat"><label>總借款金額</label><strong id="shareTotalDebt">NT$ 0</strong><small>名下所有借款</small></div>
+    <div class="stat"><label>總借款金額</label><strong id="shareTotalDebt">NT$ 0</strong><small>名下累計借款</small></div>
     <div class="stat"><label>已確認還款</label><strong id="shareConfirmedPaid">NT$ 0</strong><small>債權人已確認入帳</small></div>
-    <div class="stat"><label>目前尚欠餘額</label><strong id="shareRemaining" style="color:var(--red)">NT$ 0</strong><small>待還款金額</small></div>
+    <div class="stat"><label>目前尚欠餘額</label><strong id="shareRemain" style="color:var(--red)">NT$ 0</strong><small>待還款金額</small></div>
   </section>
+
+  <div id="shareBindCodeArea" class="card hidden" style="margin-bottom:16px"></div>
 
   <div class="layout">
     <section class="card">
-      <div class="cardhead">
-        <h3>借款與還款明細</h3>
-      </div>
-      <div id="shareDebtsContainer"><div class="empty">正在載入欠款明細...</div></div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-      <div class="cardhead" style="margin-bottom:8px">
-        <h3>還款紀錄</h3>
-      </div>
-      <div id="sharePaymentsContainer"><div class="empty" style="padding:18px 0">尚無還款紀錄</div></div>
+      <div class="cardhead"><h3>借款明細</h3></div>
+      <div id="shareDebtsList"><div class="empty">正在載入借款明細...</div></div>
+      <div class="cardhead" style="margin-top:20px"><h3>還款紀錄</h3></div>
+      <div id="sharePaymentsList"><div class="empty">尚無還款紀錄</div></div>
     </section>
 
     <aside style="display:grid;gap:16px;align-content:start">
@@ -74,24 +72,25 @@
           </div>
           <div class="field">
             <label>備註／轉帳資訊（選填）</label>
-            <textarea id="shareRepayNote" placeholder="例如：已轉帳末五碼 12345"></textarea>
+            <textarea id="shareRepayNote" placeholder="例如：銀行轉帳末五碼 12345"></textarea>
           </div>
-          <div class="notice">送出後會列為「待確認」，並自動透過 LINE 通知債權人確認。</div>
+          <div class="notice">送出後會列為「待確認」，並自動發送 LINE 通知給債權人。</div>
           <button type="submit" class="btn" style="width:100%" id="shareRepayBtn">送出還款回報</button>
         </form>
       </section>
 
       <section class="card">
-        <div class="cardhead"><h3>綁定 LINE 通知</h3></div>
+        <div class="cardhead"><h3>如何綁定 LINE 通知？</h3></div>
         <p style="font-size:12px;color:var(--muted);margin:0 0 10px">
-          1. 點擊「產生 6 位數 LINE 綁定碼」<br>
-          2. 加入官方帳號好友，將這組 6 位數傳送給官方帳號即可綁定
+          1. 點擊上方「產生 6 位數 LINE 綁定碼」<br>
+          2. 加入官方帳號好友，將這組 6 位數數字傳送給官方帳號<br>
+          3. 收到綁定成功回覆後，之後收款確認會自動通知你
         </p>
-        <div id="shareBindCodeBox" class="hidden"></div>
+        <button type="button" class="btn soft" style="width:100%" onclick="generateShareBindCode()">取得 6 位數綁定碼</button>
       </section>
     </aside>
   </div>
-  <div class="footer">欠款簿 · 借款人專屬查帳與回報頁</div>
+  <div class="footer">欠款簿 · 借款人專屬查帳與回報連結</div>
 </div>
 
 <!-- 債權人登入頁 -->
@@ -183,16 +182,14 @@
 <div class="modal" id="accountModal"><div class="dialog"><div class="dialoghead"><h3>帳號與 LINE 通知設定</h3><button class="close" type="button" onclick="closeModal('accountModal')">✕</button></div>
 <form id="profileForm">
   <div class="field"><label>顯示名稱</label><input name="display_name" placeholder="你的名字"></div>
-  <div class="field"><label>LINE User ID（自動綁定後會填入，也可手動填寫）</label><input name="line_user_id" placeholder="例如：U1234567890abcdef..."></div>
+  <div class="field"><label>LINE User ID（綁定碼驗證後會自動寫入，也可手動填寫）</label><input name="line_user_id" placeholder="例如：U1234567890abcdef..."></div>
   <div class="field" style="grid-template-columns:auto 1fr;align-items:center;gap:10px">
     <input type="checkbox" name="notify_line" id="notifyLineCheck" style="width:auto">
     <label for="notifyLineCheck" style="margin:0;cursor:pointer">啟用 LINE 推播通知（回報還款／收款確認時發送）</label>
   </div>
-  <div class="row" style="margin:10px 0">
-    <button type="button" class="btn soft" style="flex:1" onclick="generateOwnerBindCode()">產生我的 6 位數 LINE 綁定碼</button>
-  </div>
-  <div id="ownerBindCodeBox" class="hidden"></div>
-  <div class="notice">在 LINE 官方帳號傳送 6 位數綁定碼即可自動綁定 LINE User ID。</div>
+  <button type="button" class="btn soft" style="width:100%;margin-bottom:8px" onclick="generateOwnerBindCode()">產生我的 6 位數 LINE 綁定碼</button>
+  <div id="ownerBindCodeArea" class="hidden"></div>
+  <div class="notice">點擊「產生我的 6 位數 LINE 綁定碼」後，加官方帳號好友並傳送該 6 位數即可自動綁定。</div>
   <button class="btn" style="width:100%">儲存設定</button>
 </form>
 <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
@@ -206,7 +203,7 @@
 <script>
 const SUPABASE_URL = 'https://tuwchfprjueiqazrpfpv.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_QN9DHPLCfLwOleSpuVzBeQ_fBSXNCNt';
-const EDGE_NOTIFY_URL = `${SUPABASE_URL}/functions/v1/send-line-notify`;
+const LINE_NOTIFY_URL = `${SUPABASE_URL}/functions/v1/send-line-notify`;
 
 const isConfigured =
   Boolean(SUPABASE_URL) &&
@@ -224,7 +221,7 @@ const shareToken = new URLSearchParams(window.location.search).get('share');
 let currentUser = null;
 let userProfile = null;
 let debtsData = [];
-let borrowersData = [];
+let borrowerLinks = [];
 let activityData = [];
 let filter = 'all';
 let isSignUpMode = false;
@@ -252,19 +249,19 @@ function showResultModal(title, message, note = '') {
   openModal('resultModal');
 }
 
-async function copyText(text, successMsg = '已複製連結') {
+async function copyShareUrl(url) {
   try {
-    await navigator.clipboard.writeText(text);
-    toast(successMsg);
+    await navigator.clipboard.writeText(url);
+    toast('已複製借款人專屬連結');
   } catch {
-    prompt('請手動複製：', text);
+    prompt('請複製以下連結：', url);
   }
 }
 
-async function callLineNotify(payload) {
+async function triggerLineNotify(payload) {
   if (!isConfigured || !payload) return;
   try {
-    await fetch(EDGE_NOTIFY_URL, {
+    await fetch(LINE_NOTIFY_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -274,17 +271,17 @@ async function callLineNotify(payload) {
       body: JSON.stringify(payload)
     });
   } catch (err) {
-    console.warn('LINE 推播呼叫失敗：', err);
+    console.warn('LINE 通知發送失敗：', err);
   }
 }
 
 // ==================== 借款人專屬分享頁（?share=...） ====================
-async function initSharePage(token) {
+async function initShareScreen(token) {
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appScreen').classList.add('hidden');
   document.getElementById('shareScreen').classList.remove('hidden');
 
-  await refreshSharePage(token);
+  await loadShareLedger(token);
 
   document.getElementById('shareRepayForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -305,7 +302,7 @@ async function initSharePage(token) {
         throw new Error(data?.error || error?.message || '送出還款回報失敗');
       }
 
-      await callLineNotify({
+      await triggerLineNotify({
         type: 'payment_reported',
         ownerId: data.owner_id,
         borrowerName: data.borrower_name,
@@ -314,11 +311,11 @@ async function initSharePage(token) {
       });
 
       document.getElementById('shareRepayForm').reset();
-      await refreshSharePage(token);
+      await loadShareLedger(token);
       showResultModal(
         '還款回報已送出',
-        `已送出 <b>${esc(money(amount))}</b> 的還款回報，並已通知債權人確認。`,
-        '待債權人確認收到款項後，尚欠餘額會自動更新。'
+        `已回報還款 <b>${esc(money(amount))}</b>，並已通知債權人確認。`,
+        '債權人確認收到款項後，尚欠餘額會自動更新。'
       );
     } catch (err) {
       toast('回報失敗：' + (err.message || '未知錯誤'));
@@ -328,23 +325,22 @@ async function initSharePage(token) {
   });
 }
 
-async function refreshSharePage(token) {
+async function loadShareLedger(token) {
   const { data, error } = await sb.rpc('get_borrower_ledger', {
     p_share_token: token
   });
 
   if (error || data?.error) {
-    document.getElementById('shareBorrowerHeading').textContent = '無效或已失效的分享連結';
-    document.getElementById('shareBorrowerDesc').textContent = '請向債權人索取最新的專屬連結。';
-    document.getElementById('shareDebtsContainer').innerHTML = '<div class="empty">查無有效欠款資料</div>';
+    document.getElementById('shareBorrowerName').textContent = '無效或已失效的分享連結';
+    document.getElementById('shareDebtsList').innerHTML = '<div class="empty">找不到此借款人的欠款資料</div>';
     return;
   }
 
-  document.getElementById('shareHeaderTitle').textContent = `${data.borrower_name} 的欠款簿`;
-  document.getElementById('shareBorrowerHeading').textContent = `${esc(data.borrower_name)} · 欠款總覽`;
+  document.getElementById('shareTitle').textContent = `${data.borrower_name} 的欠款簿`;
+  document.getElementById('shareBorrowerName').textContent = `${esc(data.borrower_name)} · 欠款總覽`;
   document.getElementById('shareTotalDebt').textContent = money(data.total_debt);
   document.getElementById('shareConfirmedPaid').textContent = money(data.confirmed_paid);
-  document.getElementById('shareRemaining').textContent = money(data.remaining_amount);
+  document.getElementById('shareRemain').textContent = money(data.remaining_amount);
 
   const pill = document.getElementById('shareLinePill');
   if (data.is_line_bound && data.notify_line) {
@@ -359,7 +355,7 @@ async function refreshSharePage(token) {
   }
 
   const debts = data.debts || [];
-  document.getElementById('shareDebtsContainer').innerHTML = debts.length
+  document.getElementById('shareDebtsList').innerHTML = debts.length
     ? debts.map(d => `
       <div class="debt">
         <div class="person">
@@ -377,9 +373,9 @@ async function refreshSharePage(token) {
     : '<div class="empty" style="padding:20px 0">目前沒有借款紀錄</div>';
 
   const payments = data.payments || [];
-  document.getElementById('sharePaymentsContainer').innerHTML = payments.length
+  document.getElementById('sharePaymentsList').innerHTML = payments.length
     ? payments.map(p => {
-      const st = p.status === 'confirmed'
+      const badge = p.status === 'confirmed'
         ? '<span class="pill ok">已確認</span>'
         : p.status === 'rejected'
           ? '<span class="pill danger">已退回</span>'
@@ -388,12 +384,12 @@ async function refreshSharePage(token) {
         <div class="activity">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
             <b>${money(p.amount)}</b>
-            ${st}
+            ${badge}
           </div>
           <small>${esc(p.note || '無備註')}</small>
         </div>`;
     }).join('')
-    : '<div class="empty" style="padding:18px 0">尚無還款紀錄</div>';
+    : '<div class="empty" style="padding:20px 0">尚無還款紀錄</div>';
 }
 
 async function generateShareBindCode() {
@@ -403,13 +399,13 @@ async function generateShareBindCode() {
   });
   if (error) return toast('產生綁定碼失敗：' + error.message);
 
-  const box = document.getElementById('shareBindCodeBox');
-  box.classList.remove('hidden');
-  box.innerHTML = `
-    <div class="notice" style="margin:0">
-      <div>你的 6 位數綁定碼：</div>
-      <div class="bind-code-box">${esc(data)}</div>
-      <div style="text-align:center">請傳送這組數字給官方帳號完成綁定</div>
+  const area = document.getElementById('shareBindCodeArea');
+  area.classList.remove('hidden');
+  area.innerHTML = `
+    <div class="bind-box">
+      <div style="font-size:12px;font-weight:650">你的 6 位數 LINE 綁定碼</div>
+      <div class="bind-code">${esc(data)}</div>
+      <div style="font-size:12px">請加官方帳號好友並傳送這組數字，即可完成綁定</div>
     </div>`;
   toast('已產生 6 位數 LINE 綁定碼');
 }
@@ -519,7 +515,7 @@ async function loadAllData() {
     .from('borrower_links')
     .select('*')
     .eq('owner_id', currentUser.id);
-  borrowersData = links || [];
+  borrowerLinks = links || [];
 
   const { data: debts, error: debtErr } = await sb
     .from('debts')
@@ -566,8 +562,8 @@ function daysLeft(deletedAt) {
   return Math.max(1, Math.ceil(diff / (24 * 60 * 60 * 1000)));
 }
 function getShareUrlForDebt(d) {
-  const link = borrowersData.find(b => b.id === d.borrower_id)
-    || borrowersData.find(b => b.display_name.trim() === String(d.person || '').trim());
+  const link = borrowerLinks.find(b => b.id === d.borrower_id)
+    || borrowerLinks.find(b => b.display_name.trim() === String(d.person || '').trim());
   if (!link?.share_token) return '';
   return `${window.location.origin}${window.location.pathname}?share=${link.share_token}`;
 }
@@ -641,7 +637,7 @@ function render() {
           <small>原借款 ${money(d.amount)}</small>
           <div class="actions">
             ${balance(d) > 0 ? `<button class="mini" onclick="report('${d.id}')">回報還款</button>` : ''}
-            ${shareUrl ? `<button class="mini neutral" onclick="copyText('${esc(shareUrl)}', '已複製 ${esc(d.person)} 的專屬連結')">分享連結</button>` : ''}
+            ${shareUrl ? `<button class="mini neutral" onclick="copyShareUrl('${esc(shareUrl)}')">分享連結</button>` : ''}
             <button class="mini neutral" onclick="details('${d.id}')">明細</button>
             <button class="mini neutral" onclick="editDebt('${d.id}')">編輯</button>
             <button class="mini danger" onclick="deleteDebt('${d.id}')">刪除</button>
@@ -652,7 +648,7 @@ function render() {
     : '<div class="empty"><div class="symbol">▤</div>沒有符合條件的欠款紀錄<br><small>按「新增借款」開始建立第一筆紀錄</small></div>';
   }
 
-  const ps = activeDebts.flatMap(d => pending(d).map(p => ({ ...p, person: d.person, debtId: d.id, borrowerId: d.borrower_id })));
+  const ps = activeDebts.flatMap(d => pending(d).map(p => ({ ...p, person: d.person, debtId: d.id })));
   document.getElementById('pendingCount').textContent = ps.length + ' 筆';
   document.getElementById('pendingList').innerHTML = ps.length ? ps.map(p => `
     <div class="activity">
@@ -677,11 +673,10 @@ document.getElementById('debtForm').addEventListener('submit', async e => {
   const f = new FormData(e.target);
   const personName = f.get('person').trim();
 
-  // 自動建立或對應 borrower_links，讓同一個人能共用專屬分享連結與計算總餘額
   let borrowerId = null;
-  const existingLink = borrowersData.find(b => b.display_name.trim() === personName);
-  if (existingLink) {
-    borrowerId = existingLink.id;
+  const matchedLink = borrowerLinks.find(b => b.display_name.trim() === personName);
+  if (matchedLink) {
+    borrowerId = matchedLink.id;
   } else {
     const { data: createdLink, error: linkErr } = await sb
       .from('borrower_links')
@@ -865,7 +860,7 @@ document.getElementById('repayForm').addEventListener('submit', async e => {
   });
   if (error) return toast('送出回報失敗：' + error.message);
 
-  await callLineNotify({
+  await triggerLineNotify({
     type: 'payment_reported',
     ownerId: currentUser.id,
     borrowerName: d.person,
@@ -886,10 +881,10 @@ async function confirmPay(did, pid) {
   const { error } = await sb.from('payments').update({ status: 'confirmed' }).eq('id', pid);
   if (error) return toast('操作失敗：' + error.message);
 
-  const link = borrowersData.find(b => b.id === d.borrower_id)
-    || borrowersData.find(b => b.display_name.trim() === String(d.person || '').trim());
+  const link = borrowerLinks.find(b => b.id === d.borrower_id)
+    || borrowerLinks.find(b => b.display_name.trim() === String(d.person || '').trim());
   if (link?.id) {
-    await callLineNotify({
+    await triggerLineNotify({
       type: 'payment_confirmed',
       borrowerId: link.id,
       amount: Number(p.amount)
@@ -923,11 +918,11 @@ function details(id) {
     ? payments.map(p => `<div class="activity"><b>${money(p.amount)}（${p.status === 'confirmed' ? '已確認' : p.status === 'pending' ? '待確認' : '已退回'}）</b><small>${p.payment_date} · ${esc(p.method)}${p.note ? ' · ' + esc(p.note) : ''}</small></div>`).join('')
     : '<div class="empty" style="padding:20px 0">尚無還款紀錄</div>';
 
-  const shareBlock = shareUrl
-    ? `<div style="margin-bottom:12px">
-         <div style="font-weight:650;font-size:13px;margin-bottom:6px">借款人專屬查帳與回報連結</div>
+  const shareSection = shareUrl
+    ? `<div style="margin-bottom:14px">
+         <div style="font-weight:650;font-size:13px">借款人專屬分享連結</div>
          <div class="share-link-box">${esc(shareUrl)}</div>
-         <button class="btn soft" type="button" style="width:100%;margin-top:8px" onclick="copyText('${esc(shareUrl)}', '已複製 ${esc(d.person)} 的專屬連結')">複製專屬連結</button>
+         <button type="button" class="btn soft" style="width:100%;margin-top:8px" onclick="copyShareUrl('${esc(shareUrl)}')">複製專屬連結</button>
        </div>`
     : '';
 
@@ -937,7 +932,7 @@ function details(id) {
       目前未還餘額：<b>${money(balance(d))}</b><br>
       借款日期：${d.loan_date}${d.reason ? `<br>原因：${esc(d.reason)}` : ''}${d.note ? `<br>備註：${esc(d.note)}` : ''}
     </div>
-    ${shareBlock}
+    ${shareSection}
     <div style="font-weight:650;font-size:13px;margin-bottom:6px">還款紀錄</div>
     ${rows}
   `;
@@ -949,7 +944,7 @@ function openAccountModal() {
   f.display_name.value = userProfile?.display_name || '';
   f.line_user_id.value = userProfile?.line_user_id || '';
   f.notify_line.checked = Boolean(userProfile?.notify_line);
-  document.getElementById('ownerBindCodeBox').classList.add('hidden');
+  document.getElementById('ownerBindCodeArea').classList.add('hidden');
   openModal('accountModal');
 }
 
@@ -966,13 +961,13 @@ async function generateOwnerBindCode() {
     });
   if (error) return toast('產生綁定碼失敗：' + error.message);
 
-  const box = document.getElementById('ownerBindCodeBox');
-  box.classList.remove('hidden');
-  box.innerHTML = `
-    <div class="notice" style="margin:6px 0 10px">
-      <div>你的債權人 6 位數綁定碼：</div>
-      <div class="bind-code-box">${esc(code)}</div>
-      <div style="text-align:center">請在 LINE 官方帳號傳送這組數字完成綁定</div>
+  const area = document.getElementById('ownerBindCodeArea');
+  area.classList.remove('hidden');
+  area.innerHTML = `
+    <div class="bind-box" style="margin-bottom:10px">
+      <div style="font-size:12px;font-weight:650">你的債權人 6 位數 LINE 綁定碼</div>
+      <div class="bind-code">${esc(code)}</div>
+      <div style="font-size:12px">請在 LINE 官方帳號傳送這組數字完成綁定</div>
     </div>`;
   toast('已產生 6 位數 LINE 綁定碼');
 }
@@ -1001,7 +996,7 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 }));
 
 if (shareToken) {
-  initSharePage(shareToken);
+  initShareScreen(shareToken);
 } else if (sb) {
   sb.auth.getSession().then(({ data }) => {
     if (data?.session?.user) initApp(data.session.user);
