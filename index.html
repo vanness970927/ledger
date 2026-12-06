@@ -5,8 +5,7 @@
 <title>欠款簿｜個人欠款管理</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f5f7f6;--card:#fff;--ink:#18231f;--muted:#75817b;--line:#e7ece9;--green:#167653;--green2:#e8f4ee;--orange:#a75a12;--orange2:#fff3e5;--red:#b54747;--shadow:0 8px 28px #20352a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.user{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#52615a;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}.user:hover{border-color:#cbd9d1}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:12px 0 20px}.hero h2{font-size:25px;margin:0 0 4px}.hero p{color:var(--muted);margin:0}.btn{padding:10px 15px;border-radius:11px;background:var(--green);color:#fff;font-weight:650}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.soft{background:var(--green2);color:var(--green)}.btn.danger{background:#fff1f1;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px}.card{padding:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.cardhead h3{margin:0;font-size:16px}.muted{color:var(--muted)}.tabs{display:flex;gap:6px;background:#f1f4f2;border-radius:10px;padding:4px;flex-wrap:wrap}.tab{padding:7px 10px;border-radius:8px;background:transparent;color:#65716b;font-size:12px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000c}.tab.trash-tab.active{color:var(--red)}.debt{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.debt:first-child{border-top:0}.person{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:39px;height:39px;border-radius:13px;background:#edf3ef;color:var(--green);display:grid;place-items:center;font-weight:750;flex:none}.avatar.trashed{background:#f5ecec;color:var(--red)}.person b{display:block}.person small{color:var(--muted);font-size:12px}.money{text-align:right;white-space:nowrap}.money b{display:block;font-size:16px}.money small{font-size:11px;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;background:#f0f2f1;color:#65716b}.pill.pending{background:var(--orange2);color:var(--orange)}.pill.ok{background:var(--green2);color:var(--green)}.pill.danger{background:#fff1f1;color:var(--red)}.activity{padding:12px 0;border-top:1px solid var(--line);font-size:13px}.activity:first-child{border-top:0}.activity b{display:block}.activity small{color:var(--muted)}.empty{text-align:center;padding:36px 10px;color:var(--muted)}.empty .symbol{font-size:28px;margin-bottom:8px}.actions{display:flex;gap:7px;justify-content:flex-end;margin-top:9px}.mini{font-size:11px;padding:6px 9px;border-radius:8px;background:var(--green2);color:var(--green)}.mini.neutral{background:#f2f4f3;color:#58645e}.mini.danger{background:#fff1f1;color:var(--red)}.invitebox{background:#f7faf8;border:1px dashed #cbd9d1;border-radius:13px;padding:13px}.invitebox p{margin:0 0 10px;font-size:12px;color:var(--muted)}.invitebox input{width:100%;margin-bottom:8px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:650;color:#53615a}.field input,.field select,.field textarea,.invitebox input{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7eb49b;box-shadow:0 0 0 3px #16765312}.field textarea{min-height:70px;resize:vertical}.modal{position:fixed;inset:0;background:#10201970;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{background:#fff;width:min(490px,100%);max-height:90vh;overflow:auto;border-radius:19px;padding:21px;box-shadow:0 20px 70px #0003}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h3{margin:0}.close{background:#f1f3f2;border-radius:9px;width:32px;height:32px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{font-size:12px;color:var(--muted);background:#f6f8f7;padding:10px;border-radius:10px;margin:12px 0}.trash-banner{font-size:12px;color:#8a4343;background:#fff6f6;border:1px solid #f2dada;padding:10px 12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.footer{font-size:11px;color:#87928c;text-align:center;margin:22px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20352b;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;font-size:13px}
-/* 登入畫面樣式 */
+:root{--bg:#f5f7f6;--card:#fff;--ink:#18231f;--muted:#75817b;--line:#e7ece9;--green:#167653;--green2:#e8f4ee;--orange:#a75a12;--orange2:#fff3e5;--red:#b54747;--shadow:0 8px 28px #20352a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.user{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#52615a;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}.user:hover{border-color:#cbd9d1}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:12px 0 20px}.hero h2{font-size:25px;margin:0 0 4px}.hero p{color:var(--muted);margin:0}.btn{padding:10px 15px;border-radius:11px;background:var(--green);color:#fff;font-weight:650}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.soft{background:var(--green2);color:var(--green)}.btn.danger{background:#fff1f1;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px}.card{padding:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.cardhead h3{margin:0;font-size:16px}.muted{color:var(--muted)}.tabs{display:flex;gap:6px;background:#f1f4f2;border-radius:10px;padding:4px;flex-wrap:wrap}.tab{padding:7px 10px;border-radius:8px;background:transparent;color:#65716b;font-size:12px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000c}.tab.trash-tab.active{color:var(--red)}.debt{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.debt:first-child{border-top:0}.person{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:39px;height:39px;border-radius:13px;background:#edf3ef;color:var(--green);display:grid;place-items:center;font-weight:750;flex:none}.avatar.trashed{background:#f5ecec;color:var(--red)}.person b{display:block}.person small{color:var(--muted);font-size:12px}.money{text-align:right;white-space:nowrap}.money b{display:block;font-size:16px}.money small{font-size:11px;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;background:#f0f2f1;color:#65716b}.pill.pending{background:var(--orange2);color:var(--orange)}.pill.ok{background:var(--green2);color:var(--green)}.pill.danger{background:#fff1f1;color:var(--red)}.activity{padding:12px 0;border-top:1px solid var(--line);font-size:13px}.activity:first-child{border-top:0}.activity b{display:block}.activity small{color:var(--muted)}.empty{text-align:center;padding:36px 10px;color:var(--muted)}.empty .symbol{font-size:28px;margin-bottom:8px}.actions{display:flex;gap:7px;justify-content:flex-end;margin-top:9px}.mini{font-size:11px;padding:6px 9px;border-radius:8px;background:var(--green2);color:var(--green)}.mini.neutral{background:#f2f4f3;color:#58645e}.mini.danger{background:#fff1f1;color:var(--red)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:650;color:#53615a}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7eb49b;box-shadow:0 0 0 3px #16765312}.field textarea{min-height:70px;resize:vertical}.modal{position:fixed;inset:0;background:#10201970;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{background:#fff;width:min(490px,100%);max-height:90vh;overflow:auto;border-radius:19px;padding:21px;box-shadow:0 20px 70px #0003}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h3{margin:0}.close{background:#f1f3f2;border-radius:9px;width:32px;height:32px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{font-size:12px;color:var(--muted);background:#f6f8f7;padding:10px;border-radius:10px;margin:12px 0}.trash-banner{font-size:12px;color:#8a4343;background:#fff6f6;border:1px solid #f2dada;padding:10px 12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.footer{font-size:11px;color:#87928c;text-align:center;margin:22px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20352b;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;font-size:13px}
 .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .auth-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);width:min(420px,100%);padding:28px}
 .auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
@@ -16,7 +15,6 @@
 .oauth-btn{width:100%;padding:10px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
 .oauth-btn:hover{background:#f8faf9}
 .oauth-btn.line{background:#06c75512;border-color:#06c75540;color:#059640}
-.oauth-btn:disabled{opacity:.55;cursor:not-allowed}
 .auth-switch{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
 .auth-switch a{color:var(--green);font-weight:650;text-decoration:none;cursor:pointer}
 .hidden{display:none!important}
@@ -24,7 +22,6 @@
 </style></head>
 <body>
 
-<!-- 登入 / 註冊畫面 -->
 <div id="authScreen" class="auth-wrap">
   <div class="auth-card">
     <div class="auth-brand">
@@ -54,16 +51,15 @@
         <span>G</span> 使用 Google 帳號繼續
       </button>
       <button type="button" class="oauth-btn" onclick="signInWithOAuth('apple')">
-        <span></span> 使用 Apple 帳號繼續
+        <span></span> 使用 Apple 帳號繼續（預留）
       </button>
       <button type="button" class="oauth-btn line" onclick="toast('LINE 登入將於後續版本開放，請先使用 Email 或 Google 登入')">
-        <span>LINE</span> LINE 帳號登入（即將開放）
+        <span>LINE</span> LINE 帳號登入（預留／即將開放）
       </button>
     </div>
   </div>
 </div>
 
-<!-- 主應用程式畫面 -->
 <div id="appScreen" class="shell hidden">
 <header class="top">
   <div class="brand"><div class="logo">欠</div><div><h1>欠款簿</h1><p>把每一筆往來，都記得清清楚楚</p></div></div>
@@ -90,32 +86,25 @@
   </section>
   <aside style="display:grid;gap:16px;align-content:start">
     <section class="card"><div class="cardhead"><h3>待處理回報</h3><span class="pill pending" id="pendingCount">0 筆</span></div><div id="pendingList"><div class="empty"><div class="symbol">✓</div>目前沒有待確認項目</div></div></section>
-    <section class="card"><div class="cardhead"><h3>LINE 通知狀態</h3><span class="pill" id="lineBadge">未綁定</span></div><p style="font-size:12px;color:var(--muted);margin:0 0 10px">綁定 LINE User ID 後，有新回報或收款異動時可推播通知到你的 LINE。</p><button class="btn soft" style="width:100%" onclick="openAccountModal()">設定 LINE 通知</button></section>
+    <section class="card"><div class="cardhead"><h3>LINE 通知狀態</h3><span class="pill" id="lineBadge">未綁定</span></div><p style="font-size:12px;color:var(--muted);margin:0 0 10px">綁定 LINE User ID 後，有新回報或收款異動時可透過 Edge Function 推播通知到你的 LINE。</p><button class="btn soft" style="width:100%" onclick="openAccountModal()">設定 LINE 通知</button></section>
     <section class="card"><div class="cardhead"><h3>最近活動</h3></div><div id="activity"><div class="empty">尚無活動紀錄</div></div></section>
   </aside>
 </div>
 <div class="footer">欠款簿 · 雲端正式版架構　｜　資料已透過 Supabase 安全加密同步</div>
 </div>
 
-<!-- 新增借款 Modal -->
-<div class="modal" id="debtModal"><div class="dialog"><div class="dialoghead"><h3>新增借款</h3><button class="close" onclick="closeModal('debtModal')">✕</button></div><form id="debtForm"><div class="field"><label>欠款人姓名</label><input name="person" required placeholder="例如：王小明"></div><div class="formrow"><div class="field"><label>借款金額（NT$）</label><input name="amount" type="number" min="1" step="1" required placeholder="3000"></div><div class="field"><label>借款日期</label><input name="date" type="date" required></div></div><div class="field"><label>用途／原因（選填）</label><input name="reason" placeholder="例如：代墊餐費"></div><div class="field"><label>備註（選填）</label><textarea name="note" placeholder="補充說明"></textarea></div><button class="btn" style="width:100%" id="saveDebtBtn">儲存借款</button></form></div></div>
+<div class="modal" id="debtModal"><div class="dialog"><div class="dialoghead"><h3>新增借款</h3><button class="close" onclick="closeModal('debtModal')">✕</button></div><form id="debtForm"><div class="field"><label>欠款人姓名</label><input name="person" required placeholder="例如：王小明"></div><div class="formrow"><div class="field"><label>借款金額（NT$）</label><input name="amount" type="number" min="1" step="1" required placeholder="3000"></div><div class="field"><label>借款日期</label><input name="date" type="date" required></div></div><div class="field"><label>用途／原因（選填）</label><input name="reason" placeholder="例如：代墊餐費"></div><div class="field"><label>備註（選填）</label><textarea name="note" placeholder="補充說明"></textarea></div><button class="btn" style="width:100%">儲存借款</button></form></div></div>
 
-<!-- 編輯借款 Modal -->
 <div class="modal" id="editDebtModal"><div class="dialog"><div class="dialoghead"><h3>編輯借款紀錄</h3><button class="close" type="button" onclick="closeModal('editDebtModal')">✕</button></div><form id="editDebtForm"><input type="hidden" name="debtId"><div class="field"><label>欠款人姓名</label><input name="person" required></div><div class="formrow"><div class="field"><label>借款金額（NT$）</label><input name="amount" type="number" min="1" step="1" required></div><div class="field"><label>借款日期</label><input name="date" type="date" required></div></div><div class="field"><label>用途／原因（選填）</label><input name="reason"></div><div class="field"><label>備註（選填）</label><textarea name="note"></textarea></div><div class="notice" id="editDebtNotice">修改資料不會更動既有還款紀錄。</div><button class="btn" style="width:100%">儲存修改</button></form></div></div>
 
-<!-- 刪除借款確認 Modal (移至垃圾桶) -->
 <div class="modal" id="deleteDebtModal"><div class="dialog"><div class="dialoghead"><h3>移至垃圾桶</h3><button class="close" type="button" onclick="closeModal('deleteDebtModal')">✕</button></div><p id="deleteDebtMessage" style="margin:16px 0;color:#53615a"></p><div class="notice">刪除的紀錄會先保留在「垃圾桶」中 <b>7 天</b>，期間內可隨時還原；超過 7 天將自動永久清除。</div><div class="formrow"><button class="btn secondary" type="button" onclick="closeModal('deleteDebtModal')">取消</button><button class="btn danger" type="button" onclick="confirmDeleteDebt()">移至垃圾桶</button></div></div></div>
 
-<!-- 永久刪除確認 Modal -->
 <div class="modal" id="permDeleteModal"><div class="dialog"><div class="dialoghead"><h3>永久刪除紀錄</h3><button class="close" type="button" onclick="closeModal('permDeleteModal')">✕</button></div><p id="permDeleteMessage" style="margin:16px 0;color:#53615a"></p><div class="notice" style="background:#fff1f1;color:#8a4343">此操作會立即且永久移除該筆借款與所有還款明細，無法再透過垃圾桶救回。</div><div class="formrow"><button class="btn secondary" type="button" onclick="closeModal('permDeleteModal')">取消</button><button class="btn danger" type="button" onclick="confirmPermDelete()">確認永久刪除</button></div></div></div>
 
-<!-- 操作結果提示 Modal (編輯/刪除/還原後彈窗) -->
 <div class="modal" id="resultModal"><div class="dialog"><div class="dialoghead"><h3 id="resultTitle">操作完成</h3><button class="close" type="button" onclick="closeModal('resultModal')">✕</button></div><p id="resultMessage" style="margin:16px 0;color:#18231f;line-height:1.6"></p><div class="notice" id="resultNote" style="display:none"></div><button class="btn" type="button" style="width:100%" onclick="closeModal('resultModal')">我知道了</button></div></div>
 
-<!-- 明細 Modal -->
 <div class="modal" id="detailsModal"><div class="dialog"><div class="dialoghead"><h3 id="detailsTitle">借款明細</h3><button class="close" type="button" onclick="closeModal('detailsModal')">✕</button></div><div id="detailsBody" style="margin:14px 0"></div><button class="btn secondary" type="button" style="width:100%" onclick="closeModal('detailsModal')">關閉</button></div></div>
 
-<!-- 帳號與 LINE 通知設定 Modal -->
 <div class="modal" id="accountModal"><div class="dialog"><div class="dialoghead"><h3>帳號與 LINE 通知設定</h3><button class="close" type="button" onclick="closeModal('accountModal')">✕</button></div>
 <form id="profileForm">
   <div class="field"><label>顯示名稱</label><input name="display_name" placeholder="你的名字"></div>
@@ -131,20 +120,20 @@
 <button class="btn danger" type="button" style="width:100%" onclick="signOut()">登出目前帳號</button>
 </div></div>
 
-<!-- 回報已還款 Modal -->
 <div class="modal" id="repayModal"><div class="dialog"><div class="dialoghead"><h3>回報已還款</h3><button class="close" onclick="closeModal('repayModal')">✕</button></div><form id="repayForm"><input type="hidden" name="debtId"><div id="repayBalance" class="notice"></div><div class="formrow"><div class="field"><label>還款金額（NT$）</label><input name="amount" type="number" min="1" step="1" required placeholder="1000"></div><div class="field"><label>還款日期</label><input name="date" type="date" required></div></div><div class="field"><label>還款方式</label><select name="method"><option>現金</option><option selected>銀行轉帳</option><option>LINE Pay</option><option>街口支付</option><option>悠遊付</option><option>其他</option></select></div><div class="field"><label>備註（選填）</label><textarea name="note" placeholder="例如：轉帳末五碼"></textarea></div><div class="notice">送出後會列為「待確認」，不會直接扣除欠款；由擁有者確認收到款項後才更新餘額。</div><button class="btn" style="width:100%">送出還款回報</button></form></div></div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-// =========================================================
-// 【請在此填入你的 Supabase 專案設定】
-// 位置：Supabase Dashboard -> Project Settings -> API
-// =========================================================
-const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://tuwchfprjueiqazrpfpv.supabase.co';
+const SUPABASE_ANON_KEY = 'Sb_publishable_QN9DHPLCfLwOleSpuVzBeQ_fBSXNCNt';
 
-const isConfigured = !SUPABASE_URL.includes('YOUR_PROJECT_ID') && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+const isConfigured =
+  Boolean(SUPABASE_URL) &&
+  Boolean(SUPABASE_ANON_KEY) &&
+  !SUPABASE_URL.includes('YOUR_PROJECT_ID') &&
+  !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+
 if (!isConfigured) document.getElementById('configWarning').classList.remove('hidden');
 
 const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
@@ -179,9 +168,6 @@ function showResultModal(title, message, note = '') {
   openModal('resultModal');
 }
 
-// =========================================================
-// 身份驗證 (Auth)
-// =========================================================
 function toggleAuthMode() {
   isSignUpMode = !isSignUpMode;
   document.getElementById('authSubmitBtn').textContent = isSignUpMode ? '建立新帳號' : '登入帳號';
@@ -235,15 +221,10 @@ async function signOut() {
   toast('已安全登出');
 }
 
-// =========================================================
-// 資料載入與同步
-// =========================================================
 async function initApp(user) {
   currentUser = user;
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appScreen').classList.remove('hidden');
-
-  // 呼叫資料庫清理超過 7 天的垃圾桶紀錄
   await sb.rpc('purge_expired_trash');
   await loadAllData();
 }
@@ -257,9 +238,8 @@ function showLoginScreen() {
 async function loadAllData() {
   if (!currentUser) return;
 
-  // 1. 讀取個人 Profile
   const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
-  userProfile = prof || { display_name: currentUser.email.split('@')[0], line_user_id: '', notify_line: false };
+  userProfile = prof || { display_name: (currentUser.email || '').split('@')[0], line_user_id: '', notify_line: false };
   document.getElementById('userDisplay').textContent = userProfile.display_name || currentUser.email;
 
   const badge = document.getElementById('lineBadge');
@@ -271,7 +251,6 @@ async function loadAllData() {
     badge.className = 'pill';
   }
 
-  // 2. 讀取借款與關聯的還款紀錄
   const { data: debts, error: debtErr } = await sb
     .from('debts')
     .select('*, payments(*)')
@@ -282,7 +261,6 @@ async function loadAllData() {
   const now = Date.now();
   debtsData = (debts || []).filter(d => !d.deleted_at || (now - new Date(d.deleted_at).getTime() < SEVEN_DAYS_MS));
 
-  // 3. 讀取最近活動
   const { data: acts } = await sb
     .from('activity_logs')
     .select('*')
@@ -303,9 +281,6 @@ async function addLog(title, detail, debtId = null) {
   });
 }
 
-// =========================================================
-// 計算與畫面渲染
-// =========================================================
 function balance(d) {
   const paid = (d.payments || []).filter(p => p.status === 'confirmed').reduce((s, p) => s + Number(p.amount), 0);
   return Math.max(0, Number(d.amount) - paid);
@@ -413,11 +388,6 @@ function render() {
     </div>`).join('') : '<div class="empty">尚無活動紀錄</div>';
 }
 
-// =========================================================
-// CRUD 操作 (連線 Supabase)
-// =========================================================
-
-// 新增借款
 document.getElementById('debtForm').date.value = today();
 document.getElementById('debtForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -441,7 +411,6 @@ document.getElementById('debtForm').addEventListener('submit', async e => {
   await loadAllData();
 });
 
-// 編輯借款
 function editDebt(id) {
   const d = debtsData.find(x => x.id === id);
   if (!d) return;
@@ -494,7 +463,6 @@ document.getElementById('editDebtForm').addEventListener('submit', async e => {
   );
 });
 
-// 刪除 (移至 7 天垃圾桶)
 let pendingDeleteDebtId = null;
 function deleteDebt(id) {
   const d = debtsData.find(x => x.id === id);
@@ -523,7 +491,6 @@ async function confirmDeleteDebt() {
   );
 }
 
-// 垃圾桶還原
 async function restoreDebt(id) {
   const d = debtsData.find(x => x.id === id);
   if (!d) return;
@@ -539,7 +506,6 @@ async function restoreDebt(id) {
   );
 }
 
-// 永久刪除
 let pendingPermDeleteId = null;
 function permDeleteDebt(id) {
   const d = debtsData.find(x => x.id === id);
@@ -564,7 +530,6 @@ async function confirmPermDelete() {
   showResultModal('已永久刪除', `「<b>${esc(name)}</b>」的借款紀錄已從雲端資料庫徹底清除。`);
 }
 
-// 回報還款
 function report(id) {
   const d = debtsData.find(x => x.id === id);
   const f = document.getElementById('repayForm');
@@ -624,7 +589,6 @@ async function rejectPay(did, pid) {
   await loadAllData();
 }
 
-// 明細彈窗
 function details(id) {
   const d = debtsData.find(x => x.id === id);
   if (!d) return;
@@ -646,7 +610,6 @@ function details(id) {
   openModal('detailsModal');
 }
 
-// 帳號與 LINE 通知設定
 function openAccountModal() {
   const f = document.getElementById('profileForm');
   f.display_name.value = userProfile?.display_name || '';
@@ -671,7 +634,6 @@ document.getElementById('profileForm').addEventListener('submit', async e => {
   await loadAllData();
 });
 
-// 分頁切換
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
   b.classList.add('active');
@@ -679,7 +641,6 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
   render();
 }));
 
-// 啟動監聽登入狀態
 if (sb) {
   sb.auth.onAuthStateChange((_event, session) => {
     if (session?.user) initApp(session.user);
@@ -689,4 +650,3 @@ if (sb) {
 </script>
 </body>
 </html>
-
