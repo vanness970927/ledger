@@ -154,7 +154,8 @@ function toast(s) {
   const t = document.getElementById('toast');
   t.textContent = s;
   t.style.display = 'block';
-  setTimeout(() => t.style.display = 'none', 2600);
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.style.display = 'none', 2800);
 }
 function openModal(id) { document.getElementById(id).classList.add('show'); }
 function closeModal(id) { document.getElementById(id).classList.remove('show'); }
@@ -207,9 +208,10 @@ document.getElementById('authForm').addEventListener('submit', async e => {
 
 async function signInWithOAuth(provider) {
   if (!sb) return toast('請先設定 SUPABASE_URL 與 SUPABASE_ANON_KEY');
+  const redirectUrl = window.location.origin + window.location.pathname;
   const { error } = await sb.auth.signInWithOAuth({
     provider,
-    options: { redirectTo: window.location.origin + window.location.pathname }
+    options: { redirectTo: redirectUrl }
   });
   if (error) toast('第三方登入啟動失敗：' + error.message);
 }
@@ -225,8 +227,22 @@ async function initApp(user) {
   currentUser = user;
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appScreen').classList.remove('hidden');
-  await sb.rpc('purge_expired_trash');
-  await loadAllData();
+
+  if (window.location.hash && window.location.hash.includes('access_token')) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+
+  try {
+    await sb.rpc('purge_expired_trash');
+  } catch (_e) {
+    // 函式若尚未建立或權限受限，不阻擋主畫面載入
+  }
+
+  try {
+    await loadAllData();
+  } catch (err) {
+    toast('載入資料時發生問題：' + (err?.message || '未知錯誤'));
+  }
 }
 
 function showLoginScreen() {
@@ -238,8 +254,12 @@ function showLoginScreen() {
 async function loadAllData() {
   if (!currentUser) return;
 
-  const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
-  userProfile = prof || { display_name: (currentUser.email || '').split('@')[0], line_user_id: '', notify_line: false };
+  const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+  userProfile = prof || {
+    display_name: currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || (currentUser.email || '').split('@')[0],
+    line_user_id: '',
+    notify_line: false
+  };
   document.getElementById('userDisplay').textContent = userProfile.display_name || currentUser.email;
 
   const badge = document.getElementById('lineBadge');
@@ -256,7 +276,10 @@ async function loadAllData() {
     .select('*, payments(*)')
     .order('created_at', { ascending: false });
 
-  if (debtErr) { toast('讀取資料失敗：' + debtErr.message); return; }
+  if (debtErr) {
+    document.getElementById('debtList').innerHTML = `<div class="empty">讀取資料失敗：${esc(debtErr.message)}<br><small>請確認資料表與 RLS 政策是否已建立</small></div>`;
+    return;
+  }
 
   const now = Date.now();
   debtsData = (debts || []).filter(d => !d.deleted_at || (now - new Date(d.deleted_at).getTime() < SEVEN_DAYS_MS));
@@ -642,6 +665,11 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 }));
 
 if (sb) {
+  sb.auth.getSession().then(({ data }) => {
+    if (data?.session?.user) initApp(data.session.user);
+    else showLoginScreen();
+  });
+
   sb.auth.onAuthStateChange((_event, session) => {
     if (session?.user) initApp(session.user);
     else showLoginScreen();
