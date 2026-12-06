@@ -82,11 +82,12 @@
       <section class="card">
         <div class="cardhead"><h3>如何綁定 LINE 通知？</h3></div>
         <p style="font-size:12px;color:var(--muted);margin:0 0 10px">
-          1. 點擊上方「產生 6 位數 LINE 綁定碼」<br>
-          2. 加入官方帳號好友，將這組 6 位數數字傳送給官方帳號<br>
-          3. 收到綁定成功回覆後，之後收款確認會自動通知你
+          1. 先加入官方帳號（ID：<code>@161etxqz</code>）好友<br>
+          2. 點擊上方「產生 6 位數 LINE 綁定碼」<br>
+          3. 將這組 6 位數數字傳送給官方帳號，收到綁定成功回覆即完成
         </p>
-        <button type="button" class="btn soft" style="width:100%" onclick="generateShareBindCode()">取得 6 位數綁定碼</button>
+        <a id="shareLineAddFriendLink" href="https://line.me/R/ti/p/@161etxqz" target="_blank" rel="noopener noreferrer" class="btn soft" style="display:block;text-align:center;text-decoration:none;width:100%;margin-bottom:8px">加入 LINE 官方帳號好友（@161etxqz）</a>
+        <button type="button" class="btn secondary" style="width:100%" onclick="generateShareBindCode()">取得 6 位數綁定碼</button>
       </section>
     </aside>
   </div>
@@ -159,7 +160,7 @@
   </section>
   <aside style="display:grid;gap:16px;align-content:start">
     <section class="card"><div class="cardhead"><h3>待處理回報</h3><span class="pill pending" id="pendingCount">0 筆</span></div><div id="pendingList"><div class="empty"><div class="symbol">✓</div>目前沒有待確認項目</div></div></section>
-    <section class="card"><div class="cardhead"><h3>LINE 通知狀態</h3><span class="pill" id="lineBadge">未綁定</span></div><p style="font-size:12px;color:var(--muted);margin:0 0 10px">綁定 LINE 後，有新回報或收款異動時可透過 Edge Function 推播通知到你的 LINE。</p><button class="btn soft" style="width:100%" onclick="openAccountModal()">設定 LINE 通知</button></section>
+    <section class="card"><div class="cardhead"><h3>LINE 通知狀態</h3><span class="pill" id="lineBadge">未綁定</span></div><p style="font-size:12px;color:var(--muted);margin:0 0 10px">綁定 LINE（<code>@161etxqz</code>）後，有新回報或收款異動時可透過 Edge Function 推播通知到你的 LINE。</p><button class="btn soft" style="width:100%" onclick="openAccountModal()">設定 LINE 通知</button></section>
     <section class="card"><div class="cardhead"><h3>最近活動</h3></div><div id="activity"><div class="empty">尚無活動紀錄</div></div></section>
   </aside>
 </div>
@@ -185,9 +186,10 @@
     <input type="checkbox" name="notify_line" id="notifyLineCheck" style="width:auto">
     <label for="notifyLineCheck" style="margin:0;cursor:pointer">啟用 LINE 推播通知（回報還款／收款確認時發送）</label>
   </div>
-  <button type="button" class="btn soft" style="width:100%;margin-bottom:8px" onclick="generateOwnerBindCode()">產生我的 6 位數 LINE 綁定碼</button>
+  <a id="lineAddFriendLink" href="https://line.me/R/ti/p/@161etxqz" target="_blank" rel="noopener noreferrer" class="btn soft" style="display:block;text-align:center;text-decoration:none;width:100%;margin-bottom:8px">加入 LINE 官方帳號好友（@161etxqz）</a>
+  <button type="button" class="btn secondary" style="width:100%;margin-bottom:8px" onclick="generateOwnerBindCode()">產生我的 6 位數 LINE 綁定碼</button>
   <div id="ownerBindCodeArea" class="hidden"></div>
-  <div class="notice">點擊「產生我的 6 位數 LINE 綁定碼」後，加官方帳號好友並傳送該 6 位數即可自動綁定。</div>
+  <div class="notice">先點「加入 LINE 官方帳號好友」，再產生 6 位數綁定碼並傳送給官方帳號即可自動綁定。</div>
   <button class="btn" style="width:100%">儲存設定</button>
 </form>
 <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
@@ -209,6 +211,13 @@ window.addEventListener('unhandledrejection', function (event) {
 const SUPABASE_URL = 'https://tuwchfprjueiqazrpfpv.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_QN9DHPLCfLwOleSpuVzBeQ_fBSXNCNt';
 const LINE_NOTIFY_URL = `${SUPABASE_URL}/functions/v1/send-line-notify`;
+const LINE_OA_ID = '161etxqz';
+const LINE_OA_ADD_FRIEND_URL = `https://line.me/R/ti/p/@${LINE_OA_ID}`;
+
+['lineAddFriendLink', 'shareLineAddFriendLink'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.href = LINE_OA_ADD_FRIEND_URL;
+});
 
 const isConfigured =
   Boolean(SUPABASE_URL) &&
@@ -478,7 +487,7 @@ async function generateShareBindCode() {
     <div class="bind-box">
       <div style="font-size:12px;font-weight:650">你的 6 位數 LINE 綁定碼</div>
       <div class="bind-code">${esc(data)}</div>
-      <div style="font-size:12px">請加官方帳號好友並傳送這組數字，即可完成綁定</div>
+      <div style="font-size:12px">請加入官方帳號（@${esc(LINE_OA_ID)}）好友並傳送這組數字，即可完成綁定</div>
     </div>`;
   toast('已產生 6 位數 LINE 綁定碼');
 }
@@ -1138,7 +1147,7 @@ async function generateOwnerBindCode() {
     <div class="bind-box" style="margin-bottom:10px">
       <div style="font-size:12px;font-weight:650">你的債權人 6 位數 LINE 綁定碼</div>
       <div class="bind-code">${esc(code)}</div>
-      <div style="font-size:12px">請在 LINE 官方帳號傳送這組數字完成綁定</div>
+      <div style="font-size:12px">請在 LINE 官方帳號（@${esc(LINE_OA_ID)}）傳送這組數字完成綁定</div>
     </div>`;
   toast('已產生 6 位數 LINE 綁定碼');
 }
