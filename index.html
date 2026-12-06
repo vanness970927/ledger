@@ -25,6 +25,7 @@
 </style></head>
 <body>
 
+<!-- 借款人專屬分享頁（網址帶 ?share=... 時顯示） -->
 <div id="shareScreen" class="shell hidden">
   <header class="top">
     <div class="brand">
@@ -92,6 +93,7 @@
   <div class="footer">欠款簿 · 借款人專屬查帳與回報連結</div>
 </div>
 
+<!-- 債權人登入頁 -->
 <div id="authScreen" class="auth-wrap">
   <div class="auth-card">
     <div class="auth-brand">
@@ -130,6 +132,7 @@
   </div>
 </div>
 
+<!-- 債權人主畫面 -->
 <div id="appScreen" class="shell hidden">
 <header class="top">
   <div class="brand"><div class="logo">欠</div><div><h1>欠款簿</h1><p>把每一筆往來，都記得清清楚楚</p></div></div>
@@ -198,6 +201,13 @@
 <div class="toast" id="toast"></div>
 
 <script>
+window.addEventListener('error', function (event) {
+  console.error('頁面錯誤：', event.message || event);
+});
+window.addEventListener('unhandledrejection', function (event) {
+  console.error('非同步錯誤：', event.reason || event);
+});
+
 const SUPABASE_URL = 'https://tuwchfprjueiqazrpfpv.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_QN9DHPLCfLwOleSpuVzBeQ_fBSXNCNt';
 const LINE_NOTIFY_URL = `${SUPABASE_URL}/functions/v1/send-line-notify`;
@@ -222,6 +232,8 @@ let borrowerLinks = [];
 let activityData = [];
 let filter = 'all';
 let isSignUpMode = false;
+let pollTimer = null;
+let realtimeChannel = null;
 
 const money = n => 'NT$ ' + Number(n || 0).toLocaleString('zh-TW');
 const today = () => new Date().toISOString().slice(0, 10);
@@ -252,6 +264,28 @@ async function copyShareUrl(url) {
     toast('已複製借款人專屬連結');
   } catch {
     prompt('請複製以下連結：', url);
+  }
+}
+
+function isAnyModalOpen() {
+  return Boolean(document.querySelector('.modal.show'));
+}
+
+function isTypingInForm() {
+  const el = document.activeElement;
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+}
+
+function stopAutoSync() {
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
+  }
+  if (realtimeChannel && sb) {
+    sb.removeChannel(realtimeChannel);
+    realtimeChannel = null;
   }
 }
 
@@ -290,6 +324,7 @@ async function initShareScreen(token) {
   document.getElementById('shareScreen').classList.remove('hidden');
 
   await loadShareLedger(token);
+  startShareAutoSync(token);
 
   document.getElementById('shareRepayForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -331,6 +366,37 @@ async function initShareScreen(token) {
       btn.disabled = false;
     }
   });
+}
+
+function startShareAutoSync(token) {
+  stopAutoSync();
+
+  pollTimer = setInterval(async () => {
+    if (!token || document.hidden) return;
+    if (!isTypingInForm()) {
+      await loadShareLedger(token);
+    }
+  }, 10000);
+
+  if (sb) {
+    realtimeChannel = sb
+      .channel(`share-sync-${token}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'borrower_links' },
+        async () => {
+          if (!isTypingInForm()) await loadShareLedger(token);
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'payments' },
+        async () => {
+          if (!isTypingInForm()) await loadShareLedger(token);
+        }
+      )
+      .subscribe();
+  }
 }
 
 async function loadShareLedger(token) {
@@ -468,6 +534,7 @@ async function signInWithOAuth(provider) {
 
 async function signOut() {
   if (!sb) return;
+  stopAutoSync();
   await sb.auth.signOut();
   closeModal('accountModal');
   toast('已安全登出');
@@ -488,35 +555,113 @@ async function initApp(user) {
 
   try {
     await loadAllData();
+    startAppAutoSync(user);
   } catch (err) {
     toast('載入資料時發生問題：' + (err?.message || '未知錯誤'));
   }
 }
 
 function showLoginScreen() {
+  stopAutoSync();
   currentUser = null;
   document.getElementById('appScreen').classList.add('hidden');
   document.getElementById('authScreen').classList.remove('hidden');
 }
 
+function startAppAutoSync(user) {
+  stopAutoSync();
+
+  pollTimer = setInterval(async () => {
+    if (!currentUser || document.hidden) return;
+    await refreshProfileState();
+    if (!isAnyModalOpen() && !isTypingInForm()) {
+      await loadAllData();
+    }
+  }, 12000);
+
+  if (sb) {
+    realtimeChannel = sb
+      .channel(`debt-sync-${user.id}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'profiles', filter: `id=eq.${user.id}` },
+        async () => {
+          await refreshProfileState();
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'debts', filter: `owner_id=eq.${user.id}` },
+        async () => {
+          if (!isAnyModalOpen() && !isTypingInForm()) await loadAllData();
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'payments' },
+        async () => {
+          if (!isAnyModalOpen() && !isTypingInForm()) await loadAllData();
+        }
+      )
+      .subscribe();
+  }
+}
+
+async function refreshProfileState() {
+  if (!sb || !currentUser) return null;
+
+  const { data: prof, error } = await sb
+    .from('profiles')
+    .select('*')
+    .eq('id', currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.warn('讀取個人設定失敗：', error.message);
+    return userProfile;
+  }
+
+  if (prof) {
+    userProfile = prof;
+    document.getElementById('userDisplay').textContent =
+      userProfile.display_name || currentUser.email;
+
+    const badge = document.getElementById('lineBadge');
+    if (userProfile.notify_line && userProfile.line_user_id) {
+      badge.textContent = '已啟用推播';
+      badge.className = 'pill ok';
+    } else if (userProfile.line_user_id) {
+      badge.textContent = '已綁定（未啟用）';
+      badge.className = 'pill';
+    } else {
+      badge.textContent = '未綁定';
+      badge.className = 'pill';
+    }
+
+    const modal = document.getElementById('accountModal');
+    const f = document.getElementById('profileForm');
+    if (modal?.classList.contains('show') && f) {
+      if (!f.line_user_id.value && userProfile.line_user_id) {
+        f.line_user_id.value = userProfile.line_user_id;
+        f.notify_line.checked = Boolean(userProfile.notify_line);
+      }
+    }
+  }
+
+  return userProfile;
+}
+
 async function loadAllData() {
   if (!currentUser) return;
 
-  const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
-  userProfile = prof || {
-    display_name: currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || (currentUser.email || '').split('@')[0],
-    line_user_id: '',
-    notify_line: false
-  };
-  document.getElementById('userDisplay').textContent = userProfile.display_name || currentUser.email;
-
-  const badge = document.getElementById('lineBadge');
-  if (userProfile.notify_line && userProfile.line_user_id) {
-    badge.textContent = '已啟用推播';
-    badge.className = 'pill ok';
-  } else {
-    badge.textContent = '未綁定';
-    badge.className = 'pill';
+  await refreshProfileState();
+  if (!userProfile) {
+    userProfile = {
+      display_name: currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || (currentUser.email || '').split('@')[0],
+      line_user_id: '',
+      notify_line: false
+    };
+    document.getElementById('userDisplay').textContent = userProfile.display_name || currentUser.email;
   }
 
   const { data: links } = await sb
@@ -955,7 +1100,8 @@ function details(id) {
   openModal('detailsModal');
 }
 
-function openAccountModal() {
+async function openAccountModal() {
+  await refreshProfileState();
   const f = document.getElementById('profileForm');
   f.display_name.value = userProfile?.display_name || '';
   f.line_user_id.value = userProfile?.line_user_id || '';
@@ -1010,6 +1156,18 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
   filter = b.dataset.filter;
   render();
 }));
+
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible') return;
+  if (shareToken && sb) {
+    await loadShareLedger(shareToken);
+  } else if (currentUser && sb) {
+    await refreshProfileState();
+    if (!isAnyModalOpen() && !isTypingInForm()) {
+      await loadAllData();
+    }
+  }
+});
 
 if (shareToken) {
   initShareScreen(shareToken);
