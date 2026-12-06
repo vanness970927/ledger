@@ -5,7 +5,7 @@
 <title>欠款簿｜個人欠款管理</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f5f7f6;--card:#fff;--ink:#18231f;--muted:#75817b;--line:#e7ece9;--green:#167653;--green2:#e8f4ee;--orange:#a75a12;--orange2:#fff3e5;--red:#b54747;--shadow:0 8px 28px #20352a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.user{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#52615a;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}.user:hover{border-color:#cbd9d1}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:12px 0 20px}.hero h2{font-size:25px;margin:0 0 4px}.hero p{color:var(--muted);margin:0}.btn{padding:10px 15px;border-radius:11px;background:var(--green);color:#fff;font-weight:650}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.soft{background:var(--green2);color:var(--green)}.btn.danger{background:#fff1f1;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px}.card{padding:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.cardhead h3{margin:0;font-size:16px}.muted{color:var(--muted)}.tabs{display:flex;gap:6px;background:#f1f4f2;border-radius:10px;padding:4px;flex-wrap:wrap}.tab{padding:7px 10px;border-radius:8px;background:transparent;color:#65716b;font-size:12px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000c}.tab.trash-tab.active{color:var(--red)}.debt{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.debt:first-child{border-top:0}.person{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:39px;height:39px;border-radius:13px;background:#edf3ef;color:var(--green);display:grid;place-items:center;font-weight:750;flex:none}.avatar.trashed{background:#f5ecec;color:var(--red)}.person b{display:block}.person small{color:var(--muted);font-size:12px}.money{text-align:right;white-space:nowrap}.money b{display:block;font-size:16px}.money small{font-size:11px;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;background:#f0f2f1;color:#65716b}.pill.pending{background:var(--orange2);color:var(--orange)}.pill.ok{background:var(--green2);color:var(--green)}.pill.danger{background:#fff1f1;color:var(--red)}.activity{padding:12px 0;border-top:1px solid var(--line);font-size:13px}.activity:first-child{border-top:0}.activity b{display:block}.activity small{color:var(--muted)}.empty{text-align:center;padding:36px 10px;color:var(--muted)}.empty .symbol{font-size:28px;margin-bottom:8px}.actions{display:flex;gap:7px;justify-content:flex-end;margin-top:9px;flex-wrap:wrap}.mini{font-size:11px;padding:6px 9px;border-radius:8px;background:var(--green2);color:var(--green)}.mini.neutral{background:#f2f4f3;color:#58645e}.mini.danger{background:#fff1f1;color:var(--red)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:650;color:#53615a}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7eb49b;box-shadow:0 0 0 3px #16765312}.field textarea{min-height:70px;resize:vertical}.modal{position:fixed;inset:0;background:#10201970;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{background:#fff;width:min(490px,100%);max-height:90vh;overflow:auto;border-radius:19px;padding:21px;box-shadow:0 20px 70px #0003}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h3{margin:0}.close{background:#f1f3f2;border-radius:9px;width:32px;height:32px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{font-size:12px;color:var(--muted);background:#f6f8f7;padding:10px;border-radius:10px;margin:12px 0}.trash-banner{font-size:12px;color:#8a4343;background:#fff6f6;border:1px solid #f2dada;padding:10px 12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.footer{font-size:11px;color:#87928c;text-align:center;margin:22px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20352b;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;font-size:13px}
+:root{--bg:#f5f7f6;--card:#fff;--ink:#18231f;--muted:#75817b;--line:#e7ece9;--green:#167653;--green2:#e8f4ee;--orange:#a75a12;--orange2:#fff3e5;--red:#b54747;--shadow:0 8px 28px #20352a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.user{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#52615a;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}.user:hover{border-color:#cbd9d1}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:12px 0 20px}.hero h2{font-size:25px;margin:0 0 4px}.hero p{color:var(--muted);margin:0}.btn{padding:10px 15px;border-radius:11px;background:var(--green);color:#fff;font-weight:650}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.soft{background:var(--green2);color:var(--green)}.btn.danger{background:#fff1f1;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px}.card{padding:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.cardhead h3{margin:0;font-size:16px}.muted{color:var(--muted)}.tabs{display:flex;gap:6px;background:#f1f4f2;border-radius:10px;padding:4px;flex-wrap:wrap}.tab{padding:7px 10px;border-radius:8px;background:transparent;color:#65716b;font-size:12px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000c}.tab.trash-tab.active{color:var(--red)}.debt{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.debt:first-child{border-top:0}.person{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:39px;height:39px;border-radius:13px;background:#edf3ef;color:var(--green);display:grid;place-items:center;font-weight:750;flex:none}.avatar.trashed{background:#f5ecec;color:var(--red)}.person b{display:block}.person small{color:var(--muted);font-size:12px}.money{text-align:right;white-space:nowrap}.money b{display:block;font-size:16px}.money small{font-size:11px;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;background:#f0f2f1;color:#65716b}.pill.pending{background:var(--orange2);color:var(--orange)}.pill.ok{background:var(--green2);color:var(--green)}.pill.danger{background:#fff1f1;color:var(--red)}.activity{padding:12px 0;border-top:1px solid var(--line);font-size:13px}.activity:first-child{border-top:0}.activity b{display:block}.activity small{color:var(--muted)}.empty{text-align:center;padding:36px 10px;color:var(--muted)}.empty .symbol{font-size:28px;margin-bottom:8px}.actions{display:flex;gap:7px;justify-content:flex-end;margin-top:9px;flex-wrap:wrap}.mini{font-size:11px;padding:6px 9px;border-radius:8px;background:var(--green2);color:var(--green)}.mini.neutral{background:#f2f4f3;color:#58645e}.mini.danger{background:#fff1f1;color:var(--red)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:650;color:#53615a}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7eb49b;box-shadow:0 0 0 3px #16765312}.field textarea{min-height:70px;resize:vertical}.modal{position:fixed;inset:0;background:#10201970;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{background:#fff;width:min(490px,100%);max-height:90vh;overflow:auto;border-radius:19px;padding:21px;box-shadow:0 20px 70px #0003}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h3{margin:0}.close{background:#f1f3f2;border-radius:9px;width:32px;height:32px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{font-size:12px;color:var(--muted);background:#f6f8f7;padding:10px;border-radius:10px;margin:12px 0}.trash-banner{font-size:12px;color:#8a4343;background:#fff6f6;border:1px solid #f2dada;padding:10px 12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.footer{font-size:11px;color:#87928c;text-align:center;margin:22px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20352b;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;font-size:13px;max-width:92vw;text-align:center}
 .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .auth-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);width:min(420px,100%);padding:28px}
 .auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
@@ -25,7 +25,6 @@
 </style></head>
 <body>
 
-<!-- 借款人專屬分享頁（網址帶 ?share=... 時顯示） -->
 <div id="shareScreen" class="shell hidden">
   <header class="top">
     <div class="brand">
@@ -93,7 +92,6 @@
   <div class="footer">欠款簿 · 借款人專屬查帳與回報連結</div>
 </div>
 
-<!-- 債權人登入頁 -->
 <div id="authScreen" class="auth-wrap">
   <div class="auth-card">
     <div class="auth-brand">
@@ -132,7 +130,6 @@
   </div>
 </div>
 
-<!-- 債權人主畫面 -->
 <div id="appScreen" class="shell hidden">
 <header class="top">
   <div class="brand"><div class="logo">欠</div><div><h1>欠款簿</h1><p>把每一筆往來，都記得清清楚楚</p></div></div>
@@ -235,7 +232,7 @@ function toast(s) {
   t.textContent = s;
   t.style.display = 'block';
   clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => t.style.display = 'none', 2800);
+  window.__toastTimer = setTimeout(() => t.style.display = 'none', 3400);
 }
 function openModal(id) { document.getElementById(id).classList.add('show'); }
 function closeModal(id) { document.getElementById(id).classList.remove('show'); }
@@ -259,9 +256,9 @@ async function copyShareUrl(url) {
 }
 
 async function triggerLineNotify(payload) {
-  if (!isConfigured || !payload) return;
+  if (!isConfigured || !payload) return { ok: false, error: '未設定 Supabase' };
   try {
-    await fetch(LINE_NOTIFY_URL, {
+    const res = await fetch(LINE_NOTIFY_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -270,8 +267,19 @@ async function triggerLineNotify(payload) {
       },
       body: JSON.stringify(payload)
     });
+    const text = await res.text();
+    let parsed = null;
+    try { parsed = JSON.parse(text); } catch (_e) {}
+
+    if (!res.ok || parsed?.ok === false) {
+      const reason = parsed?.error || parsed?.message || text || `HTTP ${res.status}`;
+      toast('LINE 推播未送出：' + reason);
+      return { ok: false, error: reason, raw: parsed || text };
+    }
+    return { ok: true, raw: parsed || text };
   } catch (err) {
-    console.warn('LINE 通知發送失敗：', err);
+    toast('LINE 推播連線失敗：' + (err.message || '網路錯誤'));
+    return { ok: false, error: err.message };
   }
 }
 
@@ -302,7 +310,7 @@ async function initShareScreen(token) {
         throw new Error(data?.error || error?.message || '送出還款回報失敗');
       }
 
-      await triggerLineNotify({
+      const notifyRes = await triggerLineNotify({
         type: 'payment_reported',
         ownerId: data.owner_id,
         borrowerName: data.borrower_name,
@@ -314,7 +322,7 @@ async function initShareScreen(token) {
       await loadShareLedger(token);
       showResultModal(
         '還款回報已送出',
-        `已回報還款 <b>${esc(money(amount))}</b>，並已通知債權人確認。`,
+        `已回報還款 <b>${esc(money(amount))}</b>${notifyRes.ok ? '，並已通知債權人確認。' : '（已寫入待確認，但 LINE 推播未送出：' + esc(notifyRes.error || '') + '）'}`,
         '債權人確認收到款項後，尚欠餘額會自動更新。'
       );
     } catch (err) {
@@ -332,7 +340,7 @@ async function loadShareLedger(token) {
 
   if (error || data?.error) {
     document.getElementById('shareBorrowerName').textContent = '無效或已失效的分享連結';
-    document.getElementById('shareDebtsList').innerHTML = '<div class="empty">找不到此借款人的欠款資料</div>';
+    document.getElementById('shareDebtsList').innerHTML = `<div class="empty">找不到此借款人的欠款資料<br><small>${esc(error?.message || data?.error || '')}</small></div>`;
     return;
   }
 
@@ -542,12 +550,13 @@ async function loadAllData() {
 
 async function addLog(title, detail, debtId = null) {
   if (!currentUser) return;
-  await sb.from('activity_logs').insert({
+  const { error } = await sb.from('activity_logs').insert({
     user_id: currentUser.id,
     debt_id: debtId,
     title,
     detail
   });
+  if (error) console.warn('寫入活動紀錄失敗：', error.message);
 }
 
 function balance(d) {
@@ -670,6 +679,7 @@ function render() {
 document.getElementById('debtForm').date.value = today();
 document.getElementById('debtForm').addEventListener('submit', async e => {
   e.preventDefault();
+  if (!currentUser) return toast('尚未登入，請先登入帳號');
   const f = new FormData(e.target);
   const personName = f.get('person').trim();
 
@@ -687,7 +697,10 @@ document.getElementById('debtForm').addEventListener('submit', async e => {
       })
       .select('id')
       .single();
-    if (!linkErr && createdLink) borrowerId = createdLink.id;
+    if (linkErr) {
+      return toast('建立借款人連結失敗：' + linkErr.message);
+    }
+    if (createdLink) borrowerId = createdLink.id;
   }
 
   const payload = {
@@ -842,6 +855,7 @@ function report(id) {
 
 document.getElementById('repayForm').addEventListener('submit', async e => {
   e.preventDefault();
+  if (!currentUser) return toast('尚未登入，請先登入帳號');
   const f = new FormData(e.target);
   const d = debtsData.find(x => x.id === f.get('debtId'));
   const amt = Number(f.get('amount'));
@@ -889,6 +903,8 @@ async function confirmPay(did, pid) {
       borrowerId: link.id,
       amount: Number(p.amount)
     });
+  } else {
+    toast('未找到對應借款人綁定資料，略過借款人 LINE 推播');
   }
 
   await addLog('確認收到 ' + d.person + ' 還款', money(p.amount) + ' · ' + p.method, did);
