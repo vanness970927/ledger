@@ -171,8 +171,6 @@
 
 <div class="modal" id="editDebtModal"><div class="dialog"><div class="dialoghead"><h3>編輯借款紀錄</h3><button class="close" type="button" onclick="closeModal('editDebtModal')">✕</button></div><form id="editDebtForm"><input type="hidden" name="debtId"><div class="field"><label>欠款人姓名</label><input name="person" required></div><div class="formrow"><div class="field"><label>借款金額（NT$）</label><input name="amount" type="number" min="1" step="1" required></div><div class="field"><label>借款日期</label><input name="date" type="date" required></div></div><div class="field"><label>用途／原因（選填）</label><input name="reason"></div><div class="field"><label>備註（選填）</label><textarea name="note"></textarea></div><div class="notice" id="editDebtNotice">修改資料不會更動既有還款紀錄。</div><button class="btn" style="width:100%">儲存修改</button></form></div></div>
 
-<div class="modal" id="deleteDebtModal"><div class="dialog"><div class="dialoghead"><h3>移至垃圾桶</h3><button class="close" type="button" onclick="closeModal('deleteDebtModal')">✕</button></div><p id="deleteDebtMessage" style="margin:16px 0;color:#53615a"></p><div class="notice">刪除的紀錄會先保留在「垃圾桶」中 <b>7 天</b>，期間內可隨時還原；超過 7 天將自動永久清除。</div><div class="formrow"><button class="btn secondary" type="button" onclick="closeModal('deleteDebtModal')">取消</button><button class="btn danger" type="button" onclick="confirmDeleteDebt()">移至垃圾桶</button></div></div></div>
-
 <div class="modal" id="permDeleteModal"><div class="dialog"><div class="dialoghead"><h3>永久刪除紀錄</h3><button class="close" type="button" onclick="closeModal('permDeleteModal')">✕</button></div><p id="permDeleteMessage" style="margin:16px 0;color:#53615a"></p><div class="notice" style="background:#fff1f1;color:#8a4343">此操作會立即且永久移除該筆借款與所有還款明細，無法再透過垃圾桶救回。</div><div class="formrow"><button class="btn secondary" type="button" onclick="closeModal('permDeleteModal')">取消</button><button class="btn danger" type="button" onclick="confirmPermDelete()">確認永久刪除</button></div></div></div>
 
 <div class="modal" id="resultModal"><div class="dialog"><div class="dialoghead"><h3 id="resultTitle">操作完成</h3><button class="close" type="button" onclick="closeModal('resultModal')">✕</button></div><p id="resultMessage" style="margin:16px 0;color:#18231f;line-height:1.6"></p><div class="notice" id="resultNote" style="display:none"></div><button class="btn" type="button" style="width:100%" onclick="closeModal('resultModal')">我知道了</button></div></div>
@@ -234,6 +232,7 @@ let filter = 'all';
 let isSignUpMode = false;
 let pollTimer = null;
 let realtimeChannel = null;
+let pendingPermDeleteId = null;
 
 const money = n => 'NT$ ' + Number(n || 0).toLocaleString('zh-TW');
 const today = () => new Date().toISOString().slice(0, 10);
@@ -911,80 +910,90 @@ document.getElementById('editDebtForm').addEventListener('submit', async e => {
 
   await addLog('編輯借款紀錄：' + newPerson, oldPerson !== newPerson ? `姓名由 ${oldPerson} 修改；借款金額 ${money(amount)}` : `借款資料已更新；金額 ${money(amount)}`, d.id);
   closeModal('editDebtModal');
+  toast('已儲存借款修改');
   await loadAllData();
-  const updated = debtsData.find(x => x.id === d.id);
-  showResultModal(
-    '編輯已儲存',
-    `已成功更新「<b>${esc(newPerson)}</b>」的借款資料。<br>更新後借款金額：<b>${money(amount)}</b>（目前未還餘額：<b>${money(updated ? balance(updated) : 0)}</b>）。`,
-    '所有的既有還款明細皆已完整保留。'
-  );
 });
 
-let pendingDeleteDebtId = null;
-function deleteDebt(id) {
+// ==================== 流暢刪除／還原／永久刪除 ====================
+async function deleteDebt(id) {
   const d = debtsData.find(x => x.id === id);
   if (!d) return;
-  pendingDeleteDebtId = id;
-  document.getElementById('deleteDebtMessage').textContent = `確定要將「${d.person}」的借款紀錄移至垃圾桶嗎？目前未還金額：${money(balance(d))}，原借款：${money(d.amount)}。`;
-  openModal('deleteDebtModal');
-}
 
-async function confirmDeleteDebt() {
-  if (!pendingDeleteDebtId) return;
-  const d = debtsData.find(x => x.id === pendingDeleteDebtId);
-  if (!d) return;
-  const name = d.person;
-  const { error } = await sb.from('debts').update({ deleted_at: new Date().toISOString() }).eq('id', d.id);
-  if (error) return toast('刪除失敗：' + error.message);
+  const prevDeletedAt = d.deleted_at;
+  const nowIso = new Date().toISOString();
 
-  await addLog('移至垃圾桶：' + name, '紀錄已移入垃圾桶，將於 7 天後自動清除', d.id);
-  pendingDeleteDebtId = null;
-  closeModal('deleteDebtModal');
-  await loadAllData();
-  showResultModal(
-    '已移至垃圾桶',
-    `「<b>${esc(name)}</b>」的借款紀錄已暫時移除，不再計入財務統計。`,
-    '若反悔或誤刪，請於 7 天內切換至上方的「垃圾桶」分頁進行還原。'
-  );
+  d.deleted_at = nowIso;
+  render();
+  toast(`已將「${d.person}」移至垃圾桶（7 天內可還原）`);
+
+  const { error } = await sb
+    .from('debts')
+    .update({ deleted_at: nowIso })
+    .eq('id', d.id);
+
+  if (error) {
+    d.deleted_at = prevDeletedAt;
+    render();
+    return toast('移至垃圾桶失敗：' + error.message);
+  }
+
+  await addLog('移至垃圾桶：' + d.person, '紀錄已移入垃圾桶，將於 7 天後自動清除', d.id);
 }
 
 async function restoreDebt(id) {
   const d = debtsData.find(x => x.id === id);
   if (!d) return;
-  const { error } = await sb.from('debts').update({ deleted_at: null }).eq('id', id);
-  if (error) return toast('還原失敗：' + error.message);
+
+  const prevDeletedAt = d.deleted_at;
+  d.deleted_at = null;
+  render();
+  toast(`已還原「${d.person}」的借款紀錄`);
+
+  const { error } = await sb
+    .from('debts')
+    .update({ deleted_at: null })
+    .eq('id', id);
+
+  if (error) {
+    d.deleted_at = prevDeletedAt;
+    render();
+    return toast('還原失敗：' + error.message);
+  }
 
   await addLog('從垃圾桶還原：' + d.person, '已救回借款紀錄並恢復計算', id);
-  await loadAllData();
-  showResultModal(
-    '紀錄已還原',
-    `「<b>${esc(d.person)}</b>」的借款紀錄（原借款 ${money(d.amount)}）已成功救回！`,
-    '該筆資料及其還款明細已重新回到正常列表中。'
-  );
 }
 
-let pendingPermDeleteId = null;
 function permDeleteDebt(id) {
   const d = debtsData.find(x => x.id === id);
   if (!d) return;
   pendingPermDeleteId = id;
-  document.getElementById('permDeleteMessage').textContent = `確定要立即永久刪除「${d.person}」（原借款 ${money(d.amount)}）的紀錄嗎？`;
+  document.getElementById('permDeleteMessage').textContent =
+    `確定要立即永久刪除「${d.person}」（原借款 ${money(d.amount)}）的紀錄嗎？`;
   openModal('permDeleteModal');
 }
 
 async function confirmPermDelete() {
   if (!pendingPermDeleteId) return;
-  const d = debtsData.find(x => x.id === pendingPermDeleteId);
+  const targetId = pendingPermDeleteId;
+  const d = debtsData.find(x => x.id === targetId);
   if (!d) return;
-  const name = d.person;
-  const { error } = await sb.from('debts').delete().eq('id', d.id);
-  if (error) return toast('永久刪除失敗：' + error.message);
 
-  await addLog('永久刪除紀錄：' + name, '已從垃圾桶徹底移除');
+  const backupList = [...debtsData];
   pendingPermDeleteId = null;
   closeModal('permDeleteModal');
-  await loadAllData();
-  showResultModal('已永久刪除', `「<b>${esc(name)}</b>」的借款紀錄已從雲端資料庫徹底清除。`);
+
+  debtsData = debtsData.filter(x => x.id !== targetId);
+  render();
+  toast(`已永久刪除「${d.person}」的紀錄`);
+
+  const { error } = await sb.from('debts').delete().eq('id', targetId);
+  if (error) {
+    debtsData = backupList;
+    render();
+    return toast('永久刪除失敗：' + error.message);
+  }
+
+  await addLog('永久刪除紀錄：' + d.person, '已從垃圾桶徹底移除');
 }
 
 function report(id) {
